@@ -102,6 +102,27 @@
     outline-offset: 2px;
   }
 
+  /* Off screen until a keyboard user reaches it. */
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 50;
+    translate: 0 -64px;
+    border-radius: var(--radius-lg);
+    background: var(--color-ink);
+    color: var(--color-surface);
+    padding: 8px 16px;
+  }
+
+  .skip-link:focus {
+    translate: 0;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
   ::selection {
     background: var(--color-demand-1);
     color: var(--color-ink);

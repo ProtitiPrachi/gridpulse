@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { cleanExport } from "./clean";
 import { parseExport } from "./schema";
+import { HOUR } from "./time";
 import type { Dataset } from "./types";
 
 export type LoadState =
@@ -43,6 +44,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
   return <DataContext value={{ state, retry }}>{children}</DataContext>;
 }
 
+/** The network with nothing recorded. Each charger keeps one recent start, so none of them counts as silent. */
+function withoutActivity(ds: Dataset): Dataset {
+  const stations = ds.stations.map((station) => ({
+    ...station,
+    chargers: station.chargers.map((charger) => ({ ...charger, starts: [ds.now - HOUR], busy: [] })),
+  }));
+  return { ...ds, stations, stationById: new Map(stations.map((s) => [s.id, s])), sessions: [], faults: [] };
+}
+
 /** The load state, or the one a reviewer asks for with ?demo=loading, ?demo=empty or ?demo=error. */
 export function useDataState() {
   const value = useContext(DataContext);
@@ -53,7 +63,7 @@ export function useDataState() {
     if (demo === "loading") return { status: "loading" };
     if (demo === "error") return { status: "error", message: "This is the demo error state." };
     if (demo === "empty" && state.status === "ready") {
-      return { status: "ready", dataset: { ...state.dataset, sessions: [], faults: [] } };
+      return { status: "ready", dataset: withoutActivity(state.dataset) };
     }
     return state;
   }, [demo, state]);
