@@ -74,7 +74,7 @@ If every charger is down, the centre also gets a red cross (arms 11% of size, st
 
 **Fit.** Station bounds, padding 44. The network is tall and narrow (about 200 x 360 px here), which leaves open city on both sides. The switch, card and legend live there, never on top of rings.
 
-**Overlap.** 60 pairs of rings collide at this zoom, some only 3px apart. After every `move`, project the stations, then run up to 80 passes pushing any pair apart until their centres are `max(24, r1 + r2 + 6)` apart. Weight the push: critical 4, warning 2, healthy 1, so urgent stations stay nearly in place. When a ring has moved more than 8, draw a 1px `muted` line from it to a 1.5 radius dot at the true position. Tested on the real data: no overlaps, average shift 12, largest 34. This is a pure function in `lib` with a test. Zooming in shrinks every shift to zero.
+**Overlap.** Many rings collide at this zoom, some only 3px apart. After every `move`, project the stations, then run up to 80 passes pushing any pair apart until their centres are `max(24, r1 + r2 + 6)` apart. Weight the push: critical 4, warning 2, healthy 1, so urgent stations stay nearly in place. When a ring has moved more than 8, draw a 1px `muted` line from it to a 1.5 radius dot at the true position. Tested on the real data: no overlaps. This is a pure function in `lib` with a test. Zooming in shrinks every shift to zero.
 
 **Labels.**
 - Eight area names, `text-sm font-medium text-ink` with a white text shadow. Areas west of the network's centre label on the left, the rest on the right, 8 outside the outermost ring in that row, at least 18 apart vertically.
@@ -102,7 +102,7 @@ Row, one link to the station page: `grid grid-cols-[40px_1fr_auto] gap-4 items-c
 
 Hover or focus: `bg-ground rounded-lg`, bleeding 12 past the text on each side; its ring on the map grows. The list shows today's stations only. If there are more than five critical ones, all of them show and the list scrolls inside its column: a problem is never cut off to look tidy.
 
-**Expander.** A 44 high button: a 22 amber ring, "13 more can wait", chevron. The amber ring here is the key to the amber rings on the map. Open: the list column scrolls, the heading stays, warning rows appear in the same form with 32 rings and 56 rows. The hero never changes height.
+**Expander.** A 44 high button: a 22 amber ring, "13 less urgent", chevron. Open: the list column scrolls, the heading stays, warning rows appear in the same form with 32 rings and 56 rows. The hero never changes height.
 
 ## 6. The three charts
 
@@ -112,11 +112,11 @@ Shared: title `text-lg font-semibold` that states the finding, then at most one 
 
 **When.** 7 rows by 12 columns, `gap-0.5`, cells 20 high, `rounded-sm`. Weekdays left, 00:00, 06:00, 12:00, 18:00 below. Six equal steps from 0 to the largest cell rounded up to the next 5%; the ramp beside the measure shows both ends. Cells are buttons in one roving tab stop, arrow keys move. Pressing a cell sets the hours for Demand mode and switches the map to it; pressing it again clears. Selected: 2px `ink` outline, offset 1. A weekday missing from the range (`days: 0`) is an empty cell with a `line` border. Touch: cells 44 high.
 
-**Where.** Top three from `areaCapacity`. One bar each, 12 high and full width: pale `demand-1` = share of charger time unused, `demand-4` = in use, so dark means busy as it does in the heatmap. Name left, share unused right, bold. Hours a day are in the popover. "All areas" opens the full list in a popover. With one area selected the rows are its stations. Every station counts; the popover says when one of them has stopped selling.
+**Where.** The two least used and the most used from `areaCapacity`, so both ends of the title have a bar. One bar each, 12 high and full width: pale `demand-1` = share of charger time unused, `demand-4` = in use, so dark means busy as it does in the heatmap. Name left, share unused right, bold. Hours a day are in the popover. "All areas" opens the full list in a popover. With one area selected the rows are its stations. Every station counts; the popover says when one of them has stopped selling.
 
 ## 7. Header
 
-Left to right: mark and name (link home; the mark alone below 1024), 24 gap, Area select, Date range, then right aligned "12 records set aside" and "Data as of 20 Dec, 00:00", `text-sm text-muted`. The records link opens a popover listing every kind of odd record, its count and what was done. **N counts only records left out of the totals**; corrected and marked ones are inside the popover, since they are still counted. When any filter is on, "Clear filters" appears after the date control.
+Left to right: mark and name (link home; the mark alone below 1024), 24 gap, Area select, Date range, then right aligned "12 records set aside" and "As of 20 Dec, 00:00", `text-sm text-muted`. The records link opens a popover listing every kind of odd record, its count and what was done. **N counts only records left out of the totals**; corrected and marked ones are inside the popover, since they are still counted. When any filter is on, "Clear filters" appears after the date control.
 
 The date range does not touch health or the week. That is said by the words "now", "this week" and "last week", and by the dates in the caption of the two charts it does change (only when the range is not the default).
 
@@ -157,14 +157,14 @@ Sentence case, no em dashes, names as in the data. A charger with no sessions ha
 
 | Place | Text |
 |---|---|
-| Header | GridPulse / All areas / Data as of {20 Dec, 00:00} / Clear filters |
+| Header | GridPulse / All areas / As of {20 Dec, 00:00} / Clear filters |
 | Map | Health / Demand / Open station / Close / Zoom in / Zoom out |
 | Demand legend | sessions / in use / All hours / Clear |
-| List | Needs attention now |
-| Charts | This week / Last week / Charger time in use / Time unused / All areas |
+| List | Needs attention / by sales at risk |
+| Charts | This week / Last week / Time in use / Time unused / All areas |
 | Station | Back to overview / Previous / Next / Chargers / Sessions each day / Faults and repairs / Recent sessions / Show more |
 | Status words | Critical / Warning / Healthy |
-| Charger states | Stopped selling / Critical fault, unassigned / Fault, can wait / Working |
+| Charger states | Stopped selling / Critical fault, unassigned, still selling / Critical fault, assigned / Fault, can wait / Working |
 | Loading | Loading station data |
 | Error | **The station data did not load.** {reason} / Try again |
 | Tiles failed | The street map did not load. Stations are still in their places. |
@@ -179,7 +179,7 @@ Sentence case, no em dashes, names as in the data. A charger with no sessions ha
 | Headline, area | No station in {area} needs a technician today. | One station in {area} needs a technician today. | Two stations in {area} need a technician today. |
 | Second part | {13} can wait until later this week. Or: Every station is healthy. | Go to {name}. | Start with {name}. |
 | List body | Nothing urgent. | one row | rows |
-| Expander | hidden | 1 more can wait | 13 more can wait |
+| Expander | hidden | 1 less urgent | 13 less urgent |
 | Records | hidden | 1 record set aside | 12 records set aside |
 
 - `shortReason`: "All 3 chargers stopped selling", "2 of 4 chargers stopped selling", "Connector fault, unassigned", "2 critical faults, unassigned", "Overheating, Rakib assigned".

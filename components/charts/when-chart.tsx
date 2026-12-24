@@ -41,7 +41,7 @@ export function WhenChart() {
   return (
     <ChartPanel title={whenTitle(busiest)}>
       <ChartCaption chartKey={ramp}>
-        Charger time in use{rangeNote(filters.range, ds.window)}
+        Time in use{rangeNote(filters.range, ds.window)}
       </ChartCaption>
       <Heatmap cells={cells} top={top} start={busiest} />
     </ChartPanel>

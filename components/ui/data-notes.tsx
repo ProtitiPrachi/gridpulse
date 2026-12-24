@@ -28,7 +28,7 @@ export function DataNotes({ ds }: { ds: Dataset }) {
             {groups.map((issues) => (
               <li key={issues[0].kind} className="py-2">
                 <strong className="font-semibold">{issues.length} {ACTION[issues[0].action]}.</strong>{" "}
-                <span className="text-muted">{issues[0].reason}</span>
+                <span className="text-muted">Example {issues[0].recordId}: {issues[0].reason}</span>
               </li>
             ))}
             <li className="py-2 text-muted">

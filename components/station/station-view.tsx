@@ -17,7 +17,7 @@ export function StationView({ id }: { id: string }) {
 
   if (!place) return <UnknownStation id={id} stations={ds.stations} backHref={href("/")} />;
   const { station } = place.health;
-  // A new key starts the table again at its first 25 rows when the station or the dates change.
+  // A new key starts the table again at its first 10 rows when the station or the dates change.
   const scope = `${station.id}-${filters.range.start}-${filters.range.end}`;
 
   return (

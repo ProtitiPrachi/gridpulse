@@ -11,7 +11,7 @@ Small choices made while building, newest last.
 7. **Every station counts in unused capacity,** also one that has stopped selling. Leaving Dhanmondi Plaza 18 out dropped its busy weeks too, and made Dhanmondi look less used than it was (86.1% unused, not 84.2%). The full list says when a stopped station is included.
 8. **"N records set aside" counts only the excluded duplicates.** Corrected and marked records are still in the totals and are explained in the same menu.
 9. **`?demo=` states are made in one place, `useDataState`,** so the pages do not know about them.
-10. **The Demand map has its own colour scale.** From 18:00 to 20:00 the busiest station is about 55% in use and the whole network about 30%, so sharing one scale would wash out either the map or the heatmap. Each shows its own ends.
+10. **The Demand map has its own colour scale.** From 18:00 to 20:00 the busiest station is 50% in use and the whole network about 30%, so sharing one scale would wash out either the map or the heatmap. Each shows its own ends.
 11. **The Where title names both ends,** least used and most used, because "most spare capacity" was only true as a share: Gulshan has more unused hours than Mirpur.
 12. **Fault markers on the station trend sit in one lane per charger,** under the line. One station has 18 faults, which would pile up on a single axis.
 13. **The station page counts chargers that are "selling",** not "working": a charger with an open fault can still sell.
@@ -21,3 +21,5 @@ Small choices made while building, newest last.
 17. **Open faults come first on the station page,** worst first. The fault named in the headline used to be seventh in the list.
 18. **Only the station trend has a tint under its line.** It starts at zero. The week chart does not, so a filled area there would exaggerate the difference.
 19. **Station health is worked out once per dataset** and kept, because many parts of the page ask for it.
+20. **The key to the rings is behind a button on the map.** The list beside the map already says each problem in words, and an open key would add a dozen words to the first screen.
+21. **The list says "by sales at risk".** Without it the ages (3 days, 10 days, 16 hours) looked like a random order. A station where everything stopped always comes first.

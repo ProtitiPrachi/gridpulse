@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { areaCapacity, heatmap, thisWeek } from "@/lib/metrics";
 import {
-  axisBounds, capacityRows, demandLevel, emptyMessage, scaleTop, spreadLabels, weekTitle, whenTitle,
+  axisBounds, capacityRows, demandLevel, emptyMessage, scaleTop, spreadLabels, weekTitle, whenTitle, whereTitle,
 } from "@/lib/overview";
 import { DAY, parseLocal } from "@/lib/time";
 import { ds, inArea } from "./fixture";
@@ -51,6 +51,12 @@ describe("where", () => {
     const rows = capacityRows(areas, range, "Mohakhali");
     expect(rows).toHaveLength(5);
     expect(rows.reduce((sum, r) => sum + r.idleHoursPerDay, 0)).toBeCloseTo(areas[0].idleChargerHours / 7);
+  });
+
+  it("names the least and the most used area", () => {
+    const rows = capacityRows(areaCapacity(ds.stations, ds.window), ds.window, null);
+    expect(whereTitle(rows)).toBe("Mirpur used least, Bashundhara most");
+    expect(whereTitle(rows.slice(0, 1))).toBe("Mirpur, share unused");
   });
 
   it("names the filter behind an empty chart", () => {

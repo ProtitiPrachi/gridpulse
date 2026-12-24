@@ -9,7 +9,7 @@ import {
 import type { Station } from "@/lib/types";
 import { useDashboard } from "@/lib/use-dashboard";
 import { BaseMap } from "./base-map";
-import { DemandLegend, ViewSwitch } from "./map-controls";
+import { DemandLegend, RingKey, ViewSwitch } from "./map-controls";
 import { MapMarks, type Mark } from "./map-marks";
 import { demandLevel } from "@/lib/overview";
 import { circleRadius, demandScale, markId, markLabel, RING_LOOK } from "./mark-look";
@@ -84,7 +84,10 @@ function SizedMap({ size }: { size: Size }) {
   return (
     <>
       <div className="absolute top-4 left-4 z-20 grid justify-items-start gap-2">
-        <ViewSwitch view={view} onChange={setView} />
+        <div className="flex gap-2">
+          <ViewSwitch view={view} onChange={setView} />
+          {!showDemand && <RingKey />}
+        </div>
         {showDemand && <DemandLegend most={scale.sessions} top={scale.utilization} slot={slot} onClear={() => selectSlot(null)} />}
       </div>
       <MapMarks marks={marks} labels={placeLabels(placed, named)} size={size} selected={selected}

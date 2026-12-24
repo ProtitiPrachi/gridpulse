@@ -49,7 +49,7 @@ function HeaderControls() {
       </div>
       <p className="ml-auto flex items-center gap-4 text-sm text-muted">
         <DataNotes ds={ds} />
-        <span>Data as of {formatDateTime(ds.now)}</span>
+        <span>As of {formatDateTime(ds.now)}</span>
       </p>
     </>
   );

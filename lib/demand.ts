@@ -22,7 +22,6 @@ export interface Slot {
 
 export interface Demand {
   sessions: number;
-  kwh: number;
   utilization: number;
 }
 
@@ -87,13 +86,12 @@ export function stationDemand(
     const cells = heatmap([station], range).filter((c) => inSlot(c.weekday, c.block));
     const days = cells.reduce((sum, c) => sum + c.days, 0);
     const weighted = cells.reduce((sum, c) => sum + c.utilization * c.days, 0);
-    return [station.id, { sessions: 0, kwh: 0, utilization: days === 0 ? 0 : weighted / days }];
+    return [station.id, { sessions: 0, utilization: days === 0 ? 0 : weighted / days }];
   }));
   for (const s of sessionsIn(ds, result.keys(), range)) {
     const demand = result.get(s.stationId);
     if (!demand || !inSlot(weekdayOf(s.start), blockOf(s.start))) continue;
     demand.sessions += 1;
-    demand.kwh += s.kwh;
   }
   return result;
 }

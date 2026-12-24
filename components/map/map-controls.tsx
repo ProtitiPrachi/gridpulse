@@ -1,7 +1,12 @@
+import { Info } from "lucide-react";
+import { Popover } from "radix-ui";
 import type { ReactNode } from "react";
+import { ChargerRing } from "@/components/ui/charger-ring";
+import { menuClass } from "@/components/ui/control-styles";
 import type { Slot } from "@/lib/demand";
 import { formatBlock, formatPercent, formatWeekday, plural } from "@/lib/format";
 import { LEVEL_CLASS } from "@/components/ui/level-class";
+import type { ChargerState } from "@/lib/status";
 
 type View = "health" | "demand";
 const VIEWS: { value: View; label: string }[] = [
@@ -22,6 +27,37 @@ export function ViewSwitch({ view, onChange }: { view: View; onChange: (view: Vi
         </label>
       ))}
     </fieldset>
+  );
+}
+
+const RINGS: { states: ChargerState[]; meaning: string }[] = [
+  { states: ["down", "down", "down"], meaning: "Whole station stopped selling" },
+  { states: ["critical", "ok", "ok"], meaning: "Critical fault, nobody assigned" },
+  { states: ["warning", "ok", "ok"], meaning: "Fault that is assigned or less serious" },
+  { states: ["ok", "ok", "ok"], meaning: "Working" },
+];
+
+/** What the rings mean. Behind a button, because the list beside the map already says it in words. */
+export function RingKey() {
+  return (
+    <Popover.Root>
+      <Popover.Trigger aria-label="What the rings mean"
+        className="grid size-10 place-items-center rounded-lg bg-surface text-muted shadow-lg hover:text-ink tap:size-13">
+        <Info size={18} aria-hidden="true" />
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content aria-label="What the rings mean" align="start" sideOffset={8} className={menuClass}>
+          <p className="px-3 pt-2 font-semibold">Each segment is one charger</p>
+          <ul className="grid gap-2 px-3 py-2">
+            {RINGS.map(({ states, meaning }) => (
+              <li key={meaning} className="flex items-center gap-3">
+                <ChargerRing states={states} size={28} /> {meaning}
+              </li>
+            ))}
+          </ul>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
 

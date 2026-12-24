@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { ChargerRing } from "@/components/ui/charger-ring";
 import { formatDateTime } from "@/lib/format";
-import type { ChargerState, StationHealth } from "@/lib/status";
+import type { ChargerHealth, ChargerState, StationHealth } from "@/lib/status";
 
 const STATE_WORDS: Record<ChargerState, string> = {
   down: "Stopped selling",
-  critical: "Critical fault, unassigned",
+  critical: "Critical fault, unassigned, still selling",
   warning: "Fault, can wait",
   ok: "Working",
 };
@@ -17,6 +17,10 @@ const STATE_CLASS: Record<ChargerState, string> = {
   warning: "font-semibold text-warning",
   ok: "text-ink",
 };
+
+/** Amber covers two cases: a critical fault somebody already has, and a lesser one. */
+const wordsFor = ({ state, openFaults }: ChargerHealth): string =>
+  state === "warning" && openFaults.some((f) => f.severity === "critical") ? "Critical fault, assigned" : STATE_WORDS[state];
 
 /** The station's ring, large, beside one row per charger. Pointing at a segment or a row marks both. */
 export function ChargersPanel({ health }: { health: StationHealth }) {
@@ -42,17 +46,17 @@ export function ChargersPanel({ health }: { health: StationHealth }) {
           <span aria-hidden="true" className="text-xs text-muted">Last session</span>
         </div>
         <ul className="divide-y divide-line border-t border-line">
-          {health.chargers.map(({ charger, state, lastSessionAt }, index) => (
-            <li key={charger.id}
+          {health.chargers.map((item, index) => (
+            <li key={item.charger.id}
               onPointerEnter={() => setMarked(index)} onPointerLeave={() => setMarked(null)}
               className={`grid min-h-12 grid-cols-[24px_2rem_6rem_1fr_auto] items-center gap-x-4 max-lg:min-h-14 ${marked === index ? "bg-ground" : ""}`}>
               <ChargerRing states={states} size={24} cross={false} highlighted={index} />
-              <span className="font-semibold">{charger.label}</span>
-              <span className="text-muted">{charger.type}</span>
-              <span className={STATE_CLASS[state]}>{STATE_WORDS[state]}</span>
+              <span className="font-semibold">{item.charger.label}</span>
+              <span className="text-muted">{item.charger.type}</span>
+              <span className={STATE_CLASS[item.state]}>{wordsFor(item)}</span>
               <span className="text-right">
                 <span className="sr-only">Last session </span>
-                {lastSessionAt === null ? "None in this data" : formatDateTime(lastSessionAt)}
+                {item.lastSessionAt === null ? "None in this data" : formatDateTime(item.lastSessionAt)}
               </span>
             </li>
           ))}

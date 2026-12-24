@@ -48,8 +48,9 @@ export function useDashboard() {
   );
   const setView = useCallback((view: "health" | "demand") => setQuery({ view }), [setQuery]);
   const selectStation = useCallback((station: string | null) => setQuery({ station }), [setQuery]);
+  // Closes the open station too, so the map moves back out to show the hours everywhere.
   const selectSlot = useCallback(
-    (next: Slot | null) => setQuery({ weekday: next?.weekday ?? null, block: next?.block ?? null }),
+    (next: Slot | null) => setQuery({ weekday: next?.weekday ?? null, block: next?.block ?? null, station: null }),
     [setQuery],
   );
   const clearFilters = useCallback(() => setQuery({ area: null, from: null, to: null, station: null, weekday: null, block: null }), [setQuery]);

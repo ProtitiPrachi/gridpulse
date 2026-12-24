@@ -8,7 +8,7 @@ test("filters survive a visit to a station and back", async ({ page }) => {
   await expect(page).toHaveURL(/area=Dhanmondi/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("in Dhanmondi");
 
-  await page.getByRole("region", { name: "Needs attention now" }).getByRole("link", { name: /Dhanmondi Plaza 18/ }).click();
+  await page.getByRole("region", { name: "Needs attention" }).getByRole("link", { name: /Dhanmondi Plaza 18/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Dhanmondi Plaza 18/);
 
   await page.getByRole("link", { name: "Back to overview" }).click();

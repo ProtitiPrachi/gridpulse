@@ -2,6 +2,8 @@
 
 A morning briefing for a fictional company running 40 EV charging stations in Dhaka. It answers three questions on one screen: what is broken and how urgently, how this week compares with last week, and where and when chargers are busy or idle.
 
+Live: https://gridpulse-dhaka.vercel.app
+
 The design reasoning is in [NOTES.md](NOTES.md).
 
 ## Run it

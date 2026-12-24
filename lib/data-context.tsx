@@ -62,6 +62,14 @@ const noSubscription = () => () => {};
 /** False on the server and for the first render in the browser, so both draw the same thing. */
 const useHydrated = () => useSyncExternalStore(noSubscription, () => true, () => false);
 
+/** Leaves the demo state, so "Try again" there works as it does after a real error. */
+function leaveDemo() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("demo");
+  window.history.replaceState(null, "", url);
+  focusMain();
+}
+
 /** The load state, or the one a reviewer asks for with ?demo=loading, ?demo=empty or ?demo=error. */
 export function useDataState() {
   const value = useContext(DataContext);
@@ -77,7 +85,7 @@ export function useDataState() {
     }
     return state;
   }, [demo, hydrated, state]);
-  return { state: shown, retry };
+  return { state: shown, retry: demo === "error" ? leaveDemo : retry };
 }
 
 /** The loaded data. Only call it inside DataGate, which waits for it. */

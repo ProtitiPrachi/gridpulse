@@ -4,7 +4,7 @@
 
 **Is the network healthy, and who needs help first?** The page opens with a sentence, not a set of totals: "Five stations need a technician today. Start with Dhanmondi Plaza 18." The map shows where, and the list beside it says why. Each station is a ring with one segment per charger, so a charger with a serious problem stands out; a cross means the whole station has stopped selling. The same ring is used on every page.
 
-**How is this week against last week?** Revenue is the only large number (৳4.88M, up 3.4%). Two lines show that Thursday and Friday made most of the difference. The axis starts at ৳600k, not zero, and says so.
+**How is this week against last week?** Revenue is the only large number (৳4.88M, up 3.4%). Two lines show that Thursday and Friday made most of the difference. The axis starts at ৳600k, not zero, and both ends are labelled.
 
 **Where and when is demand highest, and what is unused?** A weekday by two-hour grid shows the peak, 18:00 to 20:00 every day. Pressing a cell shows those hours on the map. Bars rank areas by the share of charger time unused, because total hours mostly follow how many chargers an area has.
 
@@ -29,4 +29,4 @@
 
 ## How I used AI
 
-I used Claude Code. After rejecting its first designs, I gave it a written brief with the users, layout, colours and rules. It wrote the code, tests, data audit and first draft of these notes, with separate agents building and reviewing. The reviews found real mistakes, such as filters lost between pages and a misleading chart title, which were fixed. A separate script recalculated the key figures from the raw file.
+I used Claude Code. After rejecting its first designs, I gave it a written brief with the users, layout, colours and rules. It wrote the code, tests, data audit and first draft of these notes, with separate agents building and reviewing. The reviews found real mistakes, such as filters lost between pages and a misleading chart title, which were fixed. A unit test recalculates this week's revenue straight from the raw file.

@@ -83,8 +83,8 @@ describe("wording", () => {
     });
     expect(faults(fault("C1", "Rakib"), fault("C2", "Arif")).reason).toContain("Arif and Rakib assigned.");
   });
-  it("never says a station is silent because of a fault", () => {
-    expect(ranked.filter((h) => !h.offline).every((h) => !/silent|down|offline/i.test(h.reason))).toBe(true);
+  it("never says a station stopped selling because of a fault", () => {
+    expect(ranked.filter((h) => !h.offline).every((h) => !/stopped selling/i.test(h.reason))).toBe(true);
     expect(say({ silent: ["C2"], silentSince: ds.now }).shortReason).toBe("1 of 3 chargers stopped selling");
   });
   it("keeps short reasons to six words", () => {

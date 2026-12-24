@@ -9,11 +9,11 @@ interface CapacityListProps {
   rows: CapacityRow[];
   kind: "area" | "station";
   /** Counted stations where every charger has stopped selling. */
-  silent: number;
+  stopped: number;
 }
 
 /** The full list behind the three bars, with the exact hours. */
-export function CapacityList({ rows, kind, silent }: CapacityListProps) {
+export function CapacityList({ rows, kind, stopped }: CapacityListProps) {
   return (
     <Popover.Root>
       <Popover.Trigger className="mt-auto self-start rounded-sm pt-2 text-demand-5 underline decoration-1 underline-offset-4 hover:decoration-2 tap:min-h-11 pointer-coarse:min-h-11">
@@ -41,9 +41,9 @@ export function CapacityList({ rows, kind, silent }: CapacityListProps) {
                 ))}
               </tbody>
             </table>
-            {silent > 0 && (
+            {stopped > 0 && (
               <p className="border-t border-line py-2 text-xs text-muted">
-                Includes {plural(silent, "station")} that stopped selling.
+                Includes {plural(stopped, "station")} that stopped selling.
               </p>
             )}
           </div>
