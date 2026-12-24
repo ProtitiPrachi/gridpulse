@@ -1,7 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
+import { createSerializer, parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { useCallback, useMemo } from "react";
 import { useDataset } from "./data-context";
 import { isDefault, resolveFilters, toDay } from "./filters";
@@ -22,6 +21,8 @@ const params = {
   block: parseAsInteger,
 };
 
+const withParams = createSerializer(params);
+
 export interface Slot {
   weekday: number | null;
   block: number;
@@ -30,7 +31,6 @@ export interface Slot {
 /** Everything the two pages share: the filters in the URL and the slice of data they select. */
 export function useDashboard() {
   const ds = useDataset();
-  const search = useSearchParams().toString();
   const [query, setQuery] = useQueryStates(params);
   const { area, from, to } = query;
 
@@ -59,8 +59,11 @@ export function useDashboard() {
   );
   const clearFilters = useCallback(() => setQuery({ area: null, from: null, to: null, station: null }), [setQuery]);
 
-  /** Adds the current filters to a path, so they survive moving between pages. */
-  const href = useCallback((path: string) => (search ? `${path}?${search}` : path), [search]);
+  /**
+   * Adds the current filters to a path, so they survive moving between pages.
+   * Built from the state, not the address bar, which catches up a moment later.
+   */
+  const href = useCallback((path: string) => withParams(path, query), [query]);
 
   return {
     ds, filters, stations, ranked, href,

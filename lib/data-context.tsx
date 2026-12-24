@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cleanExport } from "./clean";
 import { parseExport } from "./schema";
 import { HOUR } from "./time";
@@ -53,20 +53,26 @@ function withoutActivity(ds: Dataset): Dataset {
   return { ...ds, stations, stationById: new Map(stations.map((s) => [s.id, s])), sessions: [], faults: [] };
 }
 
+const noSubscription = () => () => {};
+
+/** False on the server and for the first render in the browser, so both draw the same thing. */
+const useHydrated = () => useSyncExternalStore(noSubscription, () => true, () => false);
+
 /** The load state, or the one a reviewer asks for with ?demo=loading, ?demo=empty or ?demo=error. */
 export function useDataState() {
   const value = useContext(DataContext);
   if (!value) throw new Error("useDataState needs a DataProvider above it.");
   const demo = useSearchParams().get("demo");
   const { state, retry } = value;
+  const hydrated = useHydrated();
   const shown = useMemo<LoadState>(() => {
-    if (demo === "loading") return { status: "loading" };
+    if (demo === "loading" || !hydrated) return { status: "loading" };
     if (demo === "error") return { status: "error", message: "This is the demo error state." };
     if (demo === "empty" && state.status === "ready") {
       return { status: "ready", dataset: withoutActivity(state.dataset) };
     }
     return state;
-  }, [demo, state]);
+  }, [demo, hydrated, state]);
   return { state: shown, retry };
 }
 
