@@ -6,3 +6,8 @@ Small choices made while building, newest last.
 2. **The first range is the whole export (30 days).** The heatmap needs several of each weekday to mean anything.
 3. **A charger is "down" only when it has gone silent.** The export has no charger status field, and most chargers with an open fault keep selling, so an open fault alone is not proof of an outage.
 4. **tsx added** to run `scripts/audit.ts`. It is the only package beyond the agreed set.
+5. **One silent charger is a warning, a fully silent station is critical.** Checked against every earlier day: single chargers gave 19 false alarms in 3,956 checks, whole stations gave none.
+6. **Areas are ranked by share of time unused, not by unused hours.** Hours mostly follow how many chargers an area has.
+7. **Silent stations are left out of spare capacity.** They are broken, not idle.
+8. **"N records set aside" counts only the excluded duplicates.** Corrected and marked records are still in the totals and are explained in the same menu.
+9. **`?demo=` states are made in one place, `useDataState`,** so the pages do not know about them.
