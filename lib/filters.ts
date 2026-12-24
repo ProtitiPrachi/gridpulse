@@ -1,11 +1,19 @@
-import { DAY, parseLocal, toDay } from "./time";
+import { BLOCKS_PER_DAY } from "./definitions";
+import type { Slot } from "./demand";
+import { DAY, parseLocal, toDay, weekdayOf } from "./time";
 import type { Dataset, Interval } from "./types";
 
 export { toDay };
 
 /** NaN for anything but a real "YYYY-MM-DD", which then fails every comparison. */
 export const parseDay = (value: string | null): number =>
-  value !== null && /^\d{4}-\d{2}-\d{2}$/.test(value) ? parseLocal(value) : NaN;
+  value !== null && /^\d{4}-\d{2}-\d{2}$/.test(value) && isRealDay(value) ? parseLocal(value) : NaN;
+
+/** 31 November would quietly become 1 December, so the date has to read back the same. */
+function isRealDay(value: string): boolean {
+  const ms = parseLocal(value);
+  return !Number.isNaN(ms) && toDay(ms) === value;
+}
 
 export interface Filters {
   /** null means every area. */
@@ -31,6 +39,16 @@ export function resolveFilters(
     area: raw.area !== null && ds.areas.includes(raw.area) ? raw.area : null,
     range: valid ? { start, end } : { ...ds.window },
   };
+}
+
+/** The heatmap slot in the URL, or null when it does not exist or its weekday is not in the range. */
+export function resolveSlot(weekday: number | null, block: number | null, range: Interval): Slot | null {
+  if (block === null || !Number.isInteger(block) || block < 0 || block >= BLOCKS_PER_DAY) return null;
+  if (weekday === null) return { weekday, block };
+  for (let day = range.start; day < range.end; day += DAY) {
+    if (weekdayOf(day) === weekday) return { weekday, block };
+  }
+  return null;
 }
 
 export const isDefault = (filters: Filters, ds: Dataset): boolean =>

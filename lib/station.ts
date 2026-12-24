@@ -1,12 +1,10 @@
+import { SEVERITY_RANK } from "./definitions";
 import { formatRange } from "./format";
 import { daily } from "./metrics";
 import { isOpenAt, rankStations, type StationHealth } from "./status";
 import { DAY } from "./time";
 import type { Dataset, Fault, Interval, Issue, IssueKind, Session, Station } from "./types";
 import { faultsIn } from "./usage";
-
-/** "ST-018-C1" to "C1". */
-export const chargerLabel = (chargerId: string): string => chargerId.split("-").at(-1) ?? chargerId;
 
 /** "from 6 Dec to 8 Dec", or "on 6 Dec" for a single day, to finish a sentence like "No sessions ...". */
 export const duringRange = (range: Interval): string =>
@@ -49,12 +47,15 @@ export interface FaultEntry {
   outsideRange: boolean;
 }
 
-/** Faults open at any time in the range, plus every fault that is open now. Newest first. */
+/** Faults open at any time in the range, plus every fault that is open now. Open ones first, worst first; then newest first. */
 export function faultHistory(ds: Dataset, stationId: string, range: Interval): FaultEntry[] {
   const inRange = new Set(faultsIn(ds, [stationId], range));
   return ds.faults
     .filter((f) => f.stationId === stationId && (inRange.has(f) || isOpenAt(f, ds.now)))
-    .map((fault) => ({ fault, openNow: isOpenAt(fault, ds.now), outsideRange: !inRange.has(fault) }));
+    .map((fault) => ({ fault, openNow: isOpenAt(fault, ds.now), outsideRange: !inRange.has(fault) }))
+    .sort((a, b) => Number(b.openNow) - Number(a.openNow)
+      || (a.openNow ? SEVERITY_RANK[a.fault.severity] - SEVERITY_RANK[b.fault.severity] : 0)
+      || b.fault.reportedAt - a.fault.reportedAt);
 }
 
 export interface TrendDay {

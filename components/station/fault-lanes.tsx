@@ -1,7 +1,7 @@
 import { TooltipCard } from "@/components/ui/tooltip-card";
 import { SEVERITY_RANK } from "@/lib/definitions";
-import { formatDateTime, formatFault } from "@/lib/format";
-import { chargerLabel, severityWords } from "@/lib/station";
+import { chargerLabel, formatDateTime, formatFault } from "@/lib/format";
+import { severityWords } from "@/lib/station";
 import type { Fault, Interval } from "@/lib/types";
 import { BAND_CLASS, FaultMark } from "./fault-mark";
 
@@ -42,6 +42,7 @@ function Lane({ faults, range, now }: Pick<FaultLanesProps, "faults" | "range" |
   };
   return (
     <div className="relative h-full flex-1">
+      <span className="absolute inset-x-0 top-1.5 h-1 rounded-sm bg-ground" />
       {/* Each tint lies on white, so overlapping bands do not mix into a colour that means nothing. */}
       {faults.map((f) => {
         const from = position(f.reportedAt);

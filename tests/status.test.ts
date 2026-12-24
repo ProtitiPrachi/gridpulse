@@ -66,10 +66,10 @@ describe("wording", () => {
   const faults = (...list: Fault[]) => say({ leadFault: list[0], leadFaults: list, openFaultCount: list.length });
 
   it("explains an offline station", () => {
-    expect(offline.reason).toBe("All 3 chargers silent. Last session began 16 Dec, 23:19. Network loss, nobody assigned.");
-    expect(offline.shortReason).toBe("All 3 chargers silent");
+    expect(offline.reason).toBe("All 3 chargers stopped selling. Last session began 16 Dec, 23:19. Network loss, nobody assigned.");
+    expect(offline.shortReason).toBe("All 3 chargers stopped selling");
     const single = { ...offline.station, chargers: offline.station.chargers.slice(0, 1) };
-    expect(say({ station: single, offline: true, silentSince: ds.now }).reason).toBe("The only charger silent. Last session began 20 Dec, 00:00. No fault reported.");
+    expect(say({ station: single, offline: true, silentSince: ds.now }).reason).toBe("The only charger stopped selling. Last session began 20 Dec, 00:00. No fault reported.");
   });
   it("explains one fault, with and without a technician", () => {
     expect(faults(fault("C3", null))).toEqual({
@@ -85,7 +85,7 @@ describe("wording", () => {
   });
   it("never says a station is silent because of a fault", () => {
     expect(ranked.filter((h) => !h.offline).every((h) => !/silent|down|offline/i.test(h.reason))).toBe(true);
-    expect(say({ silent: ["C2"], silentSince: ds.now }).shortReason).toBe("1 of 3 chargers silent");
+    expect(say({ silent: ["C2"], silentSince: ds.now }).shortReason).toBe("1 of 3 chargers stopped selling");
   });
   it("keeps short reasons to six words", () => {
     expect(ranked.every((h) => h.shortReason.split(" ").length <= 6)).toBe(true);

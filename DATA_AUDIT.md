@@ -1,6 +1,6 @@
 # Data audit
 
-Source: `public/data/gridpulse-data.json`, 20 Nov to 19 Dec 2026. 40 stations in 8 areas, 172 chargers, 16,562 session rows, 127 faults, 92 tickets. Run `npm run audit` to reproduce every number here. The rules are in `lib/clean.ts`.
+Source: `public/data/gridpulse-data.json`, 20 Nov to 19 Dec 2026. 40 stations in 8 areas, 172 chargers, 16,562 session rows, 127 faults, 92 tickets. Run `npm run audit` to reproduce the counts here. The rules are in `lib/clean.ts`.
 
 ## Found and handled
 

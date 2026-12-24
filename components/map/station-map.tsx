@@ -11,7 +11,8 @@ import { useDashboard } from "@/lib/use-dashboard";
 import { BaseMap } from "./base-map";
 import { DemandLegend, ViewSwitch } from "./map-controls";
 import { MapMarks, type Mark } from "./map-marks";
-import { circleRadius, demandScale, demandStep, markId, markLabel, RING_LOOK } from "./mark-look";
+import { demandLevel } from "@/lib/overview";
+import { circleRadius, demandScale, markId, markLabel, RING_LOOK } from "./mark-look";
 import { StationCard } from "./station-card";
 
 const EDGE = 44;
@@ -62,7 +63,7 @@ function SizedMap({ size }: { size: Size }) {
     return {
       health,
       place: placed[index],
-      step: showDemand ? demandStep(demand.get(id)?.utilization ?? 0, scale) : null,
+      step: showDemand ? demandLevel(demand.get(id)?.utilization ?? 0, scale.utilization) : null,
       label: showDemand ? `${markLabel(health)} ${usage(id)}.` : markLabel(health),
       detail: showDemand ? usage(id) : health.shortReason,
     };
@@ -84,7 +85,7 @@ function SizedMap({ size }: { size: Size }) {
     <>
       <div className="absolute top-4 left-4 z-20 grid justify-items-start gap-2">
         <ViewSwitch view={view} onChange={setView} />
-        {showDemand && <DemandLegend top={scale.utilization} slot={slot} onClear={() => selectSlot(null)} />}
+        {showDemand && <DemandLegend most={scale.sessions} top={scale.utilization} slot={slot} onClear={() => selectSlot(null)} />}
       </div>
       <MapMarks marks={marks} labels={placeLabels(placed, named)} size={size} selected={selected}
         moving={live?.moving ?? false} onSelect={select} />

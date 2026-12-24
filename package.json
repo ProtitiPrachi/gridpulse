@@ -13,12 +13,10 @@
     "audit": "tsx scripts/audit.ts"
   },
   "dependencies": {
-    "@date-fns/tz": "^1.5.0",
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
-    "date-fns": "^4.4.0",
+    "@fontsource-variable/noto-sans-bengali": "^5.3.1",
     "lucide-react": "^1.96.0",
     "maplibre-gl": "^6.23.1",
-    "motion": "^15.0.3",
     "next": "16.5.3",
     "nuqs": "^2.10.3",
     "radix-ui": "^1.9.1",

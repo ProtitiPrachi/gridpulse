@@ -4,7 +4,8 @@ import { TooltipCard } from "@/components/ui/tooltip-card";
 import { useHighlight } from "@/lib/highlight-context";
 import type { MapLabel, PlacedRing, Size } from "@/lib/map-layout";
 import type { StationHealth } from "@/lib/status";
-import { DEMAND_FILL, markId } from "./mark-look";
+import { LEVEL_CLASS } from "@/components/ui/level-class";
+import { markId } from "./mark-look";
 
 /** Everything one station needs to be drawn. `step` is its demand colour, or null for a health ring. */
 export interface Mark {
@@ -101,7 +102,7 @@ const HealthRing = memo(function HealthRing({ health, size }: { health: StationH
 
 function DemandCircle({ size, step }: { size: number; step: number }) {
   return (
-    <span className={`morph block rounded-full border border-demand-4 ring-2 ring-surface ${DEMAND_FILL[step]}`}
+    <span className={`morph block rounded-full border border-demand-4 ring-2 ring-surface ${LEVEL_CLASS[step]}`}
       style={{ width: size, height: size }} />
   );
 }

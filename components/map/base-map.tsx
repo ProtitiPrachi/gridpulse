@@ -82,7 +82,7 @@ export function BaseMap({ target, onCamera, children }: BaseMapProps) {
 function ZoomButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" aria-label={label} onClick={onClick}
-      className="grid size-8 place-items-center text-ink -outline-offset-2 hover:bg-ground max-lg:size-11">
+      className="grid size-8 place-items-center text-ink -outline-offset-2 hover:bg-ground tap:size-11">
       {children}
     </button>
   );

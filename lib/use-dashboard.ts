@@ -3,11 +3,11 @@
 import { createSerializer, parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 import { useCallback, useMemo } from "react";
 import { useDataset } from "./data-context";
-import { isDefault, resolveFilters, toDay } from "./filters";
+import type { Slot } from "./demand";
+import { isDefault, resolveFilters, resolveSlot, toDay } from "./filters";
 import { rankStations } from "./status";
+import { DAY } from "./time";
 import type { Interval } from "./types";
-
-const DAY = 86_400_000;
 
 const params = {
   area: parseAsString,
@@ -23,11 +23,6 @@ const params = {
 
 const withParams = createSerializer(params);
 
-export interface Slot {
-  weekday: number | null;
-  block: number;
-}
-
 /** Everything the two pages share: the filters in the URL and the slice of data they select. */
 export function useDashboard() {
   const ds = useDataset();
@@ -40,9 +35,9 @@ export function useDashboard() {
     [ds, filters.area],
   );
   const ranked = useMemo(() => rankStations(ds, stations), [ds, stations]);
-  const slot = useMemo<Slot | null>(
-    () => (query.block === null ? null : { weekday: query.weekday, block: query.block }),
-    [query.weekday, query.block],
+  const slot = useMemo(
+    () => resolveSlot(query.weekday, query.block, filters.range),
+    [query.weekday, query.block, filters.range],
   );
 
   const setArea = useCallback((next: string | null) => setQuery({ area: next, station: null }), [setQuery]);
@@ -57,13 +52,13 @@ export function useDashboard() {
     (next: Slot | null) => setQuery({ weekday: next?.weekday ?? null, block: next?.block ?? null }),
     [setQuery],
   );
-  const clearFilters = useCallback(() => setQuery({ area: null, from: null, to: null, station: null }), [setQuery]);
+  const clearFilters = useCallback(() => setQuery({ area: null, from: null, to: null, station: null, weekday: null, block: null }), [setQuery]);
 
   /**
-   * Adds the current filters to a path, so they survive moving between pages.
+   * Adds the current filters to a path, so they survive moving between pages. `changes` replaces some of them.
    * Built from the state, not the address bar, which catches up a moment later.
    */
-  const href = useCallback((path: string) => withParams(path, query), [query]);
+  const href = useCallback((path: string, changes: Partial<typeof query> = {}) => withParams(path, { ...query, ...changes }), [query]);
 
   return {
     ds, filters, stations, ranked, href,

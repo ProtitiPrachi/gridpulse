@@ -8,8 +8,8 @@ import { ds, inArea } from "./fixture";
 
 describe("week", () => {
   it("states the change in words", () => {
-    expect(weekTitle(0.0341)).toEqual({ text: "Revenue up 3.4%", direction: "up" });
-    expect(weekTitle(-0.021)).toEqual({ text: "Revenue down 2.1%", direction: "down" });
+    expect(weekTitle(0.0341)).toEqual({ text: "Revenue up 3.4% on last week", direction: "up" });
+    expect(weekTitle(-0.021)).toEqual({ text: "Revenue down 2.1% on last week", direction: "down" });
     expect(weekTitle(0.004).text).toBe("Revenue level with last week");
     expect(weekTitle(null).text).toBe("No revenue last week");
   });
@@ -33,7 +33,7 @@ describe("when", () => {
   });
 
   it("puts every cell in one of six steps", () => {
-    const cells = heatmap(ds, ds.stations, ds.window);
+    const cells = heatmap(ds.stations, ds.window);
     const top = scaleTop(cells);
     expect(top).toBeCloseTo(0.3);
     const levels = cells.map((c) => demandLevel(c.utilization, top));

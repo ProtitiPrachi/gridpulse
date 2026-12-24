@@ -32,7 +32,6 @@ export interface Station {
   area: string;
   lat: number;
   lng: number;
-  openedOn: string;
   pricePerKwh: number;
   chargers: Charger[];
 }

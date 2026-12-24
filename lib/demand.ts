@@ -55,7 +55,7 @@ function weekdayCounts(range: Interval): number[] {
 const share = (busy: number, chargers: number, days: number): number =>
   chargers * days === 0 ? 0 : busy / (chargers * days * BLOCK_MS);
 
-export function heatmap(ds: Dataset, stations: Station[], range: Interval): HeatCell[] {
+export function heatmap(stations: Station[], range: Interval): HeatCell[] {
   const chargers = chargersOf(stations);
   const counts = weekdayCounts(range);
   return busyGrid(chargers, range).flatMap((row, weekday) => row.map((busy, block): HeatCell => ({
@@ -84,7 +84,7 @@ export function stationDemand(
     slot === null || (block === slot.block && (slot.weekday === null || weekday === slot.weekday));
 
   const result = new Map(stations.map((station): [string, Demand] => {
-    const cells = heatmap(ds, [station], range).filter((c) => inSlot(c.weekday, c.block));
+    const cells = heatmap([station], range).filter((c) => inSlot(c.weekday, c.block));
     const days = cells.reduce((sum, c) => sum + c.days, 0);
     const weighted = cells.reduce((sum, c) => sum + c.utilization * c.days, 0);
     return [station.id, { sessions: 0, kwh: 0, utilization: days === 0 ? 0 : weighted / days }];

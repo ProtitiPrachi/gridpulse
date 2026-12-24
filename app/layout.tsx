@@ -1,4 +1,5 @@
 import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/noto-sans-bengali";
 import type { Metadata } from "next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense, type ReactNode } from "react";

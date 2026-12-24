@@ -35,10 +35,10 @@ export function WeekLines({ rows }: { rows: WeekRow[] }) {
         <LineChart data={rows} margin={{ top: TOP, right: 72, bottom: 0, left: 0 }}
           aria-label="Revenue each day, this week and last week. Use the arrow keys to read each day.">
           <XAxis dataKey={weekday} height={AXIS} interval={0} tickLine={false} tickMargin={4}
-            axisLine={{ className: "stroke-line" }} tick={{ className: "fill-muted" }} />
+            axisLine={false} tick={{ className: "fill-muted" }} />
           <YAxis domain={[low, high]} ticks={[low, high]} width={48} tickLine={false} axisLine={false}
             tickFormatter={axisTaka} tick={{ className: "fill-muted" }} />
-          <Tooltip isAnimationActive={false} cursor={{ className: "stroke-line" }}
+          <Tooltip isAnimationActive={false} position={{ y: -96 }} allowEscapeViewBox={{ y: true }} cursor={{ className: "stroke-line" }}
             content={({ active, payload }) => active && payload?.length ? <WeekTooltip row={payload[0].payload} /> : null} />
           <Line {...line} dataKey={previousRevenue} stroke="var(--color-muted)" strokeWidth={1.5} strokeDasharray="4 4"
             dot={false} activeDot={{ r: 3, className: "fill-muted" }} />

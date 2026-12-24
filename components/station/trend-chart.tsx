@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { TooltipCard } from "@/components/ui/tooltip-card";
-import { formatDay, formatFault, formatWeekday, plural } from "@/lib/format";
-import { chargerLabel, severityWords, type TrendDay } from "@/lib/station";
+import { chargerLabel, formatDay, formatFault, formatWeekday, plural } from "@/lib/format";
+import { severityWords, type TrendDay } from "@/lib/station";
 import { weekdayOf } from "@/lib/time";
 import type { Interval } from "@/lib/types";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -30,7 +30,7 @@ export function TrendChart({ days, range, name }: TrendChartProps) {
 
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={days} margin={{ top: 8, right: PLOT_RIGHT, bottom: 0, left: 0 }}
+      <AreaChart data={days} margin={{ top: 8, right: PLOT_RIGHT, bottom: 0, left: 0 }}
         aria-label={`Sessions each day at ${name}. Use the arrow keys to read each day.`}>
         <XAxis dataKey="noon" type="number" domain={[range.start, range.end]} ticks={ticks} tickFormatter={formatDay}
           tick={axisText} tickLine={false} axisLine={{ stroke: "var(--color-line)" }} height={24} interval={0} />
@@ -38,10 +38,11 @@ export function TrendChart({ days, range, name }: TrendChartProps) {
           tick={axisText} tickLine={false} axisLine={false} />
         <Tooltip cursor={{ stroke: "var(--color-line)" }} isAnimationActive={false}
           content={({ active, payload }) => (active && payload?.[0] ? <DayCard day={payload[0].payload as TrendDay} /> : null)} />
-        <Line dataKey="sessions" type="linear" stroke="var(--color-ink)" strokeWidth={2}
+        {/* The tint is honest here because this axis starts at zero. */}
+        <Area dataKey="sessions" type="linear" stroke="var(--color-ink)" strokeWidth={2} fill="var(--color-ink)" fillOpacity={0.07}
           dot={days.length === 1} activeDot={{ r: 4, fill: "var(--color-ink)", stroke: "var(--color-surface)", strokeWidth: 2 }}
           isAnimationActive={!reduced && range !== firstRange} animationDuration={250} />
-      </LineChart>
+      </AreaChart>
     </ResponsiveContainer>
   );
 }

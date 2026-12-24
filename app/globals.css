@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Narrow screens and anything driven by a finger: controls grow to 44px. */
+@custom-variant tap {
+  @media (width < 64rem), (pointer: coarse) {
+    @slot;
+  }
+}
+
 /*
  * GridPulse tokens. DESIGN.md explains how each one is used.
  * Colour, type, radius and shadow start from nothing ("initial"), so a class that
@@ -32,15 +39,14 @@
   --color-demand-5: #1e3a9e;
 
   /* Base map paint. lib code reads these once with getComputedStyle. */
-  --color-map-land: #f1f4f3;
-  --color-map-park: #dde9df;
-  --color-map-water: #bcd3e4;
+  --color-map-land: #eaefec;
+  --color-map-park: #d0e4d3;
+  --color-map-water: #a6c6df;
   --color-map-road: #ffffff;
 
-  /* Type. The last three are system Bangla faces: Plex has no taka sign. */
+  /* Type. Plex has no taka sign, so that one character comes from Noto Sans Bengali. */
   --font-*: initial;
-  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, "Noto Sans Bengali",
-    "Nirmala UI", "Bangla Sangam MN", sans-serif;
+  --font-sans: "IBM Plex Sans Variable", "Noto Sans Bengali Variable", system-ui, sans-serif;
 
   --text-*: initial;
   --text-xs: 0.75rem; /* 12 / 16 */

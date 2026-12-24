@@ -2,8 +2,8 @@
 
 import { useMemo } from "react";
 import { EmptyNote } from "@/components/states/empty-note";
-import { formatDateTime, formatFault } from "@/lib/format";
-import { chargerLabel, duringRange, faultHistory, recordNotes, severityWords, type FaultEntry } from "@/lib/station";
+import { chargerLabel, formatDateTime, formatFault } from "@/lib/format";
+import { duringRange, faultHistory, recordNotes, severityWords, type FaultEntry } from "@/lib/station";
 import type { Station } from "@/lib/types";
 import { useDashboard } from "@/lib/use-dashboard";
 import { FaultMark } from "./fault-mark";

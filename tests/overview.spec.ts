@@ -16,6 +16,13 @@ test("filters survive a visit to a station and back", async ({ page }) => {
   await expect(page.getByRole("combobox", { name: "Area" })).toHaveText("Dhanmondi");
 });
 
+test("choosing an area on a station page keeps the dates", async ({ page }) => {
+  await page.goto("/stations/ST-018?from=2026-12-01&to=2026-12-07");
+  await page.getByRole("combobox", { name: "Area" }).click();
+  await page.getByRole("option", { name: "Banani" }).click();
+  await expect(page).toHaveURL(/\/\?area=Banani&from=2026-12-01&to=2026-12-07$/);
+});
+
 for (const path of ["/", "/stations/ST-018"]) {
   test(`${path} has no automatic accessibility failures`, async ({ page }) => {
     await page.goto(path);

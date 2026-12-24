@@ -3,6 +3,7 @@ import { cleanExport } from "@/lib/clean";
 import {
   areaCapacity, change, daily, faultsIn, heatmap, lastWeek, peak, stationDemand, thisWeek, totals, utilization,
 } from "@/lib/metrics";
+import { parseDay, resolveSlot } from "@/lib/filters";
 import { DAY, parseLocal } from "@/lib/time";
 import { ds, inArea, raw } from "./fixture";
 
@@ -56,7 +57,7 @@ describe("utilization and heatmap", () => {
       ],
     });
     const day = { start: at("2026-12-15"), end: at("2026-12-16") };
-    const used = heatmap(small, small.stations, day).filter((c) => c.utilization > 0);
+    const used = heatmap(small.stations, day).filter((c) => c.utilization > 0);
     expect(used).toEqual([
       { weekday: 2, block: 8, days: 1, utilization: 0.25 },
       { weekday: 2, block: 9, days: 1, utilization: 0.5 },
@@ -65,19 +66,19 @@ describe("utilization and heatmap", () => {
   });
   it("reconciles: cells weighted by days give the overall utilization", () => {
     for (const stations of [ds.stations, inArea("Uttara")]) {
-      const cells = heatmap(ds, stations, ds.window);
+      const cells = heatmap(stations, ds.window);
       expect(cells).toHaveLength(84);
       const weighted = cells.reduce((sum, c) => sum + c.utilization * c.days, 0) / (30 * 12);
       expect(weighted).toBeCloseTo(totals(ds, stations, ds.window).utilization, 10);
     }
   });
   it("marks weekdays the range does not hold", () => {
-    const cells = heatmap(ds, ds.stations, { start: ds.now - DAY, end: ds.now });
+    const cells = heatmap(ds.stations, { start: ds.now - DAY, end: ds.now });
     expect(cells.filter((c) => c.days > 0).map((c) => c.weekday)).toEqual(new Array(12).fill(6));
   });
   it("finds the evening peak on every day of the week", () => {
-    expect(peak(heatmap(ds, ds.stations, ds.window))).toEqual({ weekday: null, block: 9 });
-    expect(peak(heatmap(ds, [], ds.window))).toBeNull();
+    expect(peak(heatmap(ds.stations, ds.window))).toEqual({ weekday: null, block: 9 });
+    expect(peak(heatmap([], ds.window))).toBeNull();
   });
 });
 
@@ -117,5 +118,19 @@ describe("faultsIn", () => {
   it("includes a fault reported earlier that was still open in the range", () => {
     const found = faultsIn(ds, ["ST-030"], thisWeek(ds)).map((f) => f.id);
     expect(found).toContain("F0099");
+  });
+});
+
+describe("values from the address bar", () => {
+  it("drops a slot that does not exist or is not in the range", () => {
+    const monday = { start: parseLocal("2026-12-14"), end: parseLocal("2026-12-15") };
+    expect(resolveSlot(1, 9, monday)).toEqual({ weekday: 1, block: 9 });
+    expect(resolveSlot(null, 9, monday)).toEqual({ weekday: null, block: 9 });
+    expect(resolveSlot(2, 9, monday)).toBeNull();
+    expect(resolveSlot(null, 99, monday)).toBeNull();
+  });
+  it("rejects a day that is not in the calendar", () => {
+    expect(parseDay("2026-11-31")).toBeNaN();
+    expect(parseDay("2026-11-30")).toBe(parseLocal("2026-11-30"));
   });
 });

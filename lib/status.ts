@@ -73,7 +73,18 @@ function chargerHealth(ds: Dataset, charger: Charger, stationFaults: Fault[]): C
   return { charger, state, openFaults, lastSessionAt: charger.starts.findLast((t) => t < ds.now) ?? null };
 }
 
+const healthCache = new WeakMap<Dataset, Map<string, StationHealth>>();
+
+/** Health never changes for a loaded dataset, and many components ask for it, so each station is worked out once. */
 export function stationHealth(ds: Dataset, station: Station): StationHealth {
+  const known = healthCache.get(ds) ?? new Map<string, StationHealth>();
+  healthCache.set(ds, known);
+  const health = known.get(station.id) ?? workOutHealth(ds, station);
+  known.set(station.id, health);
+  return health;
+}
+
+function workOutHealth(ds: Dataset, station: Station): StationHealth {
   const openFaults = ds.faults
     .filter((f) => f.stationId === station.id && isOpenAt(f, ds.now))
     .sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] || a.reportedAt - b.reportedAt);

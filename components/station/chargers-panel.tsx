@@ -6,7 +6,7 @@ import { formatDateTime } from "@/lib/format";
 import type { ChargerState, StationHealth } from "@/lib/status";
 
 const STATE_WORDS: Record<ChargerState, string> = {
-  down: "Silent",
+  down: "Stopped selling",
   critical: "Critical fault, unassigned",
   warning: "Fault, can wait",
   ok: "Working",

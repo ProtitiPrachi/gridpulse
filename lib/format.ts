@@ -25,12 +25,6 @@ export const formatTakaExact = (value: number): string => `${sign(value)}৳${wh
 /** 0.163 to "16%", or "16.3%" with one digit. */
 export const formatPercent = (share: number, digits = 0): string => `${(share * 100).toFixed(digits)}%`;
 
-/** 0.035 to "+3.5%". Rounds first, so a tiny change reads "0.0%" and not "+0.0%". */
-export function formatChange(share: number): string {
-  const percent = Math.round(share * 1000) / 10;
-  return `${sign(percent, "+")}${Math.abs(percent).toFixed(1)}%`;
-}
-
 export const formatDay = (ms: number): string => dayMonth.format(ms);
 export const formatTime = (ms: number): string => clock.format(ms);
 export const formatDateTime = (ms: number): string => `${formatDay(ms)}, ${formatTime(ms)}`;
@@ -81,3 +75,6 @@ export const capitalize = (text: string): string => text.charAt(0).toUpperCase()
 /** ["C1", "C2", "C3"] to "C1, C2 and C3". */
 export const joinWords = (words: string[]): string =>
   words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
+
+/** "ST-018-C1" is C1 on screen, where the station is already named. */
+export const chargerLabel = (chargerId: string): string => chargerId.split("-").at(-1) ?? chargerId;

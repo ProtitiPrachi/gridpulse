@@ -8,12 +8,12 @@ import { emptyMessage, rangeNote, scaleTop, whenTitle } from "@/lib/overview";
 import { useDashboard } from "@/lib/use-dashboard";
 import { ChartCaption, ChartPanel } from "./chart-panel";
 import { Heatmap } from "./heatmap";
-import { LEVEL_CLASS } from "./level-class";
+import { LEVEL_CLASS } from "@/components/ui/level-class";
 
 /** When charging demand is highest, by weekday and two-hour block. */
 export function WhenChart() {
   const { ds, stations, filters, filtered, clearFilters } = useDashboard();
-  const cells = useMemo(() => heatmap(ds, stations, filters.range), [ds, stations, filters.range]);
+  const cells = useMemo(() => heatmap(stations, filters.range), [stations, filters.range]);
   const hasSessions = useMemo(
     () => sessionsIn(ds, stations.map((s) => s.id), filters.range).length > 0,
     [ds, stations, filters.range],

@@ -1,4 +1,4 @@
-import { capitalize, formatDateTime, formatDay, formatFault, joinWords, plural } from "./format";
+import { capitalize, chargerLabel, formatDateTime, formatDay, formatFault, joinWords, plural } from "./format";
 import type { Fault, Station } from "./types";
 
 /** What status.ts knows about a station when it is time to put it into words. */
@@ -35,19 +35,19 @@ function describeOffline({ station, silentSince, leadFault }: Situation): Wordin
   const count = station.chargers.length;
   const who = count === 1 ? "The only charger" : count === 2 ? "Both chargers" : `All ${count} chargers`;
   const cause = leadFault ? `${formatFault(leadFault.code)}, ${owner([leadFault])}.` : "No fault reported.";
-  return { reason: `${who} silent. ${lastSession(silentSince)} ${cause}`, shortReason: `${who} silent` };
+  return { reason: `${who} stopped selling. ${lastSession(silentSince)} ${cause}`, shortReason: `${who} stopped selling` };
 }
 
 function describeSilent({ station, silent, silentSince }: Situation): Wording {
   return {
-    reason: `${joinWords(silent)} silent. ${lastSession(silentSince)} No serious fault reported.`,
-    shortReason: `${silent.length} of ${station.chargers.length} chargers silent`,
+    reason: `${joinWords(silent)} stopped selling. ${lastSession(silentSince)} No serious fault reported.`,
+    shortReason: `${silent.length} of ${station.chargers.length} chargers stopped selling`,
   };
 }
 
 function describeFaults({ leadFaults }: Situation, lead: Fault): Wording {
   const level = lead.severity === "critical" ? "critical" : "high-severity";
-  const where = joinWords([...new Set(leadFaults.map((f) => f.chargerId.split("-").at(-1) ?? f.chargerId))].sort());
+  const where = joinWords([...new Set(leadFaults.map((f) => chargerLabel(f.chargerId)))].sort());
   const who = owner(leadFaults);
   if (leadFaults.length === 1) {
     const name = formatFault(lead.code);

@@ -19,11 +19,11 @@ export function DataNotes({ ds }: { ds: Dataset }) {
   if (setAside === 0) return null;
   return (
     <Popover.Root>
-      <Popover.Trigger className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink max-lg:min-h-11">
+      <Popover.Trigger className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink tap:min-h-11">
         {plural(setAside, "record")} set aside
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={8} className={`${menuClass} w-96 max-w-[calc(100vw-32px)]`}>
+        <Popover.Content aria-label="Records set aside" align="end" sideOffset={8} className={`${menuClass} w-96 max-w-[calc(100vw-32px)]`}>
           <ul className="divide-y divide-line px-3">
             {groups.map((issues) => (
               <li key={issues[0].kind} className="py-2">

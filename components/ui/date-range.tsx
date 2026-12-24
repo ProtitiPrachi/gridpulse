@@ -5,10 +5,10 @@ import { Popover } from "radix-ui";
 import { useState } from "react";
 import { parseDay, presetRange, toDay } from "@/lib/filters";
 import { formatRange } from "@/lib/format";
+import { DAY } from "@/lib/time";
 import type { Dataset, Interval } from "@/lib/types";
 import { controlClass, menuClass, optionClass } from "./control-styles";
 
-const DAY = 86_400_000;
 const PRESETS = [7, 14, 30];
 
 interface DateRangeProps {
@@ -31,7 +31,7 @@ export function DateRange({ ds, value, onChange }: DateRangeProps) {
         <ChevronDown size={16} aria-hidden="true" />
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="start" sideOffset={4} className={`${menuClass} w-72`}>
+        <Popover.Content aria-label="Date range" align="start" sideOffset={4} className={`${menuClass} w-72`}>
           {PRESETS.map((days) => {
             const range = presetRange(ds, days);
             const active = range.start === value.start && range.end === value.end;
@@ -59,7 +59,7 @@ function CustomRange({ ds, value, onApply }: { ds: Dataset; value: Interval; onA
     : range.start < ds.window.start || range.end > ds.window.end ? `The data covers ${formatRange(ds.window)}.`
     : null;
   const limits = { min: toDay(ds.window.start), max: toDay(ds.window.end - DAY) };
-  const field = "h-10 w-full rounded-md border border-line bg-surface px-2 text-sm text-ink max-lg:h-11";
+  const field = "h-10 w-full rounded-md border border-line bg-surface px-2 text-sm text-ink tap:h-11";
   return (
     <form className="mt-1 grid grid-cols-2 gap-2 border-t border-line p-3"
       onSubmit={(event) => {
@@ -74,7 +74,7 @@ function CustomRange({ ds, value, onApply }: { ds: Dataset; value: Interval; onA
       </label>
       {problem && <p role="alert" className="col-span-2 text-ink">{problem}</p>}
       <button type="submit" disabled={problem !== null}
-        className="col-span-2 h-10 rounded-md bg-ink font-medium text-surface disabled:opacity-40 max-lg:h-11">
+        className="col-span-2 h-10 rounded-md bg-ink font-medium text-surface disabled:opacity-40 tap:h-11">
         Show these days
       </button>
     </form>

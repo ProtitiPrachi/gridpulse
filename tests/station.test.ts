@@ -44,9 +44,13 @@ describe("faultHistory", () => {
     const last = { start: ds.now - DAY, end: ds.now };
     expect(faultHistory(ds, "ST-018", last).map((e) => e.fault.id)).toEqual(["F0127"]);
   });
-  it("lists all 18 faults of ST-022, newest first", () => {
-    const times = faultHistory(ds, "ST-022", ds.window).map((e) => e.fault.reportedAt);
-    expect(times).toHaveLength(18);
+  it("lists all 18 faults of ST-022: open ones first, worst first, then the rest by date", () => {
+    const history = faultHistory(ds, "ST-022", ds.window);
+    expect(history).toHaveLength(18);
+    expect(history[0].fault.severity).toBe("critical");
+    const firstFixed = history.findIndex((e) => !e.openNow);
+    expect(history.slice(firstFixed).some((e) => e.openNow)).toBe(false);
+    const times = history.slice(firstFixed).map((e) => e.fault.reportedAt);
     expect(times).toEqual(times.toSorted((a, b) => b - a));
   });
 });

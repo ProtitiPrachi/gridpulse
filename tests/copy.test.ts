@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isDefault, presetRange, resolveFilters, toDay } from "@/lib/filters";
 import {
-  formatBlock, formatChange, formatDateTime, formatElapsed, formatRange, formatTaka, formatTakaExact, formatWeekday, joinWords, numberWord, plural,
+  formatBlock, formatDateTime, formatElapsed, formatRange, formatTaka, formatTakaExact, formatWeekday, joinWords, numberWord, plural,
 } from "@/lib/format";
 import { headline } from "@/lib/headline";
 import { rankStations } from "@/lib/status";
@@ -53,7 +53,6 @@ describe("format", () => {
     expect([812, 999.7, 49_358, 99_960, 4_883_250, -49_358].map(formatTaka)).toEqual(["৳812", "৳1.0k", "৳49.4k", "৳100k", "৳4.88M", "−৳49.4k"]);
     expect(formatTakaExact(4_883_250.4)).toBe("৳4,883,250");
   });
-  it("change", () => expect([0.034, -0.012, 0.0001].map(formatChange)).toEqual(["+3.4%", "−1.2%", "0.0%"]));
   it("time", () => {
     expect(formatRange(presetRange(ds, 7))).toBe("13 Dec to 19 Dec");
     expect(formatRange(presetRange(ds, 1))).toBe("19 Dec");

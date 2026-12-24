@@ -12,7 +12,7 @@ export function EmptyNote({ message, onClear }: EmptyNoteProps) {
       <p>{message}</p>
       {onClear && (
         <button type="button" onClick={onClear}
-          className="h-8 rounded-sm font-medium text-demand-5 underline underline-offset-4 hover:text-ink max-lg:h-11">
+          className="h-8 rounded-sm font-medium text-demand-5 underline underline-offset-4 hover:text-ink tap:h-11">
           Clear filters
         </button>
       )}

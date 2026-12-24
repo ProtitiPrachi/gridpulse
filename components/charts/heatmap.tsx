@@ -7,7 +7,7 @@ import { formatWeekday } from "@/lib/format";
 import { demandLevel } from "@/lib/overview";
 import { useDashboard } from "@/lib/use-dashboard";
 import { CellTooltip, describeCell } from "./cell-tooltip";
-import { LEVEL_CLASS } from "./level-class";
+import { LEVEL_CLASS } from "@/components/ui/level-class";
 
 const HOUR_TICKS = ["00:00", "06:00", "12:00", "18:00"];
 
@@ -73,7 +73,7 @@ export function Heatmap({ cells, top, start }: HeatmapProps) {
             onPointerEnter={() => setHinted(index)}
             // A finger lifting also "leaves"; keep the label then, so a tap can be read.
             onPointerLeave={(event) => { if (event.pointerType === "mouse") setHinted(null); }}
-            className={`morph h-5 rounded-sm max-lg:h-11 pointer-coarse:h-11 ${
+            className={`morph h-5 rounded-sm tap:h-11 pointer-coarse:h-11 ${
               cell.days === 0 ? "border border-line" : LEVEL_CLASS[demandLevel(cell.utilization, top)]
             } ${isSelected(cell) ? "z-10 ring-2 ring-ink ring-offset-1 ring-offset-surface" : ""}`} />
         ))}

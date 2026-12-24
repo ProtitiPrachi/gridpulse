@@ -20,6 +20,9 @@ async function loadDataset(signal: AbortSignal): Promise<Dataset> {
   return cleanExport(parseExport(await response.json()));
 }
 
+/** For a button that disappears when pressed: without this, keyboard users are sent back to the top of the page. */
+export const focusMain = () => document.getElementById("main")?.focus({ preventScroll: true });
+
 /** Loads the export once, above the pages, so moving between them never fetches it again. */
 export function DataProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
@@ -37,6 +40,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   }, [attempt]);
 
   const retry = useCallback(() => {
+    focusMain();
     setState({ status: "loading" });
     setAttempt((n) => n + 1);
   }, []);

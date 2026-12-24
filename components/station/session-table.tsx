@@ -1,11 +1,11 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
-import { formatDateTime, formatTakaExact } from "@/lib/format";
-import { chargerLabel, minutesOf, type Sort, type SortKey } from "@/lib/station";
+import { chargerLabel, formatDateTime, formatTakaExact } from "@/lib/format";
+import { minutesOf, type Sort, type SortKey } from "@/lib/station";
 import type { Session } from "@/lib/types";
 
 /** Payment is the least useful column, so it is the one a tablet leaves out. */
 const COLUMNS: { key: SortKey; name: string; className: string }[] = [
-  { key: "start", name: "Start", className: "w-1/3 text-left" },
+  { key: "start", name: "Start", className: "w-1/3 pl-3 text-left" },
   { key: "charger", name: "Charger", className: "text-left" },
   { key: "minutes", name: "Minutes", className: "text-right" },
   { key: "kwh", name: "Energy, kWh", className: "text-right" },
@@ -45,11 +45,11 @@ export function SessionTable({ sessions, sort, onSort, notes }: SessionTableProp
       </thead>
       <tbody>
         {sessions.map((s) => (
-          <tr key={s.id} className="h-10 border-b border-line">
+          <tr key={s.id} className="h-10 even:bg-ground *:first:rounded-l-md *:first:pl-3 *:last:rounded-r-md max-lg:*:nth-5:rounded-r-md max-lg:*:nth-5:pr-3">
             <td>
               {formatDateTime(s.start)}
               {notes.get(s.id)?.map(({ tag, reason }) => (
-                <span key={tag} title={reason} className="ml-3 rounded-sm bg-ground px-2 py-0.5 text-xs font-medium">{tag}</span>
+                <span key={tag} title={reason} className="ml-3 rounded-sm bg-demand-0 px-2 py-0.5 text-xs font-medium">{tag}</span>
               ))}
             </td>
             <td>{chargerLabel(s.chargerId)}</td>

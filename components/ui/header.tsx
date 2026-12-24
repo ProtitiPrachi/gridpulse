@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { useDataState } from "@/lib/data-context";
+import { focusMain, useDataState } from "@/lib/data-context";
 import { formatDateTime } from "@/lib/format";
 import { useDashboard } from "@/lib/use-dashboard";
 import { AreaSelect } from "./area-select";
@@ -29,7 +29,7 @@ function HeaderControls() {
 
   // A station belongs to one area, so choosing an area there means "show me that area".
   const chooseArea = (area: string | null) =>
-    onStationPage ? router.push(area ? `/?area=${encodeURIComponent(area)}` : "/") : setArea(area);
+    onStationPage ? router.push(href("/", { area, station: null })) : setArea(area);
 
   return (
     <>
@@ -38,8 +38,11 @@ function HeaderControls() {
         <AreaSelect areas={ds.areas} value={filters.area} onChange={chooseArea} />
         <DateRange ds={ds} value={filters.range} onChange={setRange} />
         {filtered && (
-          <button type="button" onClick={clearFilters}
-            className="h-10 rounded-lg px-3 text-sm font-medium text-demand-5 hover:bg-ground max-lg:h-11">
+          <button type="button" onClick={() => {
+              clearFilters();
+              focusMain();
+            }}
+            className="h-10 rounded-lg px-3 text-sm font-medium text-demand-5 hover:bg-ground tap:h-11">
             Clear filters
           </button>
         )}

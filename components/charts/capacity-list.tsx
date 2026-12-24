@@ -16,7 +16,7 @@ interface CapacityListProps {
 export function CapacityList({ rows, kind, silent }: CapacityListProps) {
   return (
     <Popover.Root>
-      <Popover.Trigger className="mt-auto self-start rounded-sm pt-2 text-demand-5 underline decoration-1 underline-offset-4 hover:decoration-2 max-lg:min-h-11 pointer-coarse:min-h-11">
+      <Popover.Trigger className="mt-auto self-start rounded-sm pt-2 text-demand-5 underline decoration-1 underline-offset-4 hover:decoration-2 tap:min-h-11 pointer-coarse:min-h-11">
         All {kind}s
       </Popover.Trigger>
       <Popover.Portal>
@@ -43,7 +43,7 @@ export function CapacityList({ rows, kind, silent }: CapacityListProps) {
             </table>
             {silent > 0 && (
               <p className="border-t border-line py-2 text-xs text-muted">
-                {plural(silent, "silent station")} left out: broken, not spare.
+                {plural(silent, "station")} that stopped selling left out: broken, not spare.
               </p>
             )}
           </div>

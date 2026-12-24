@@ -1,5 +1,5 @@
 import { formatBlock, formatDay, formatPercent, formatRange, formatWeekday } from "./format";
-import type { AreaCapacity, DayPoint, HeatCell, Slot } from "./metrics";
+import type { AreaCapacity, DayPoint, Slot } from "./metrics";
 import { DAY } from "./time";
 import type { Interval } from "./types";
 
@@ -14,7 +14,7 @@ export function weekTitle(change: number | null): { text: string; direction: Dir
   if (change === null) return { text: "No revenue last week", direction: "level" };
   if (Math.abs(change) < LEVEL) return { text: "Revenue level with last week", direction: "level" };
   const direction = change > 0 ? "up" : "down";
-  return { text: `Revenue ${direction} ${formatPercent(Math.abs(change), 1)}`, direction };
+  return { text: `Revenue ${direction} ${formatPercent(Math.abs(change), 1)} on last week`, direction };
 }
 
 export interface WeekRow {
@@ -54,8 +54,8 @@ export function whenTitle(slot: Slot): string {
   return slot.weekday === null ? `Busiest from ${hours}` : `Busiest on ${formatWeekday(slot.weekday, "long")}, ${hours}`;
 }
 
-/** The dark end of the heatmap: the busiest cell, rounded up to the next 5%. */
-export function scaleTop(cells: HeatCell[]): number {
+/** The dark end of a demand scale: the busiest value, rounded up to the next 5%. */
+export function scaleTop(cells: { utilization: number }[]): number {
   const busiest = Math.max(0, ...cells.map((c) => c.utilization));
   return Math.max(1, Math.ceil(busiest * 20)) / 20;
 }
@@ -96,3 +96,7 @@ export function emptyMessage(area: string | null, range: Interval): string {
 /** Added to a chart's caption when it does not cover the whole export: ", 13 Dec to 19 Dec". */
 export const rangeNote = (range: Interval, all: Interval): string =>
   range.start === all.start && range.end === all.end ? "" : `, ${formatRange(range)}`;
+
+/** Names both ends, so the chart says where demand is highest as well as where capacity is unused. */
+export const whereTitle = (rows: CapacityRow[]): string =>
+  rows.length === 1 ? `${rows[0].name}, share unused` : `${rows[0].name} used least, ${rows[rows.length - 1].name} most`;

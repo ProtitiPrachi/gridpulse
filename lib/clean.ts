@@ -1,5 +1,5 @@
 import { nowOf } from "./definitions";
-import { formatDateTime, formatNumber } from "./format";
+import { chargerLabel, formatDateTime, formatNumber } from "./format";
 import type { RawExport, RawFault, RawSession } from "./schema";
 import { DAY, parseLocal } from "./time";
 import type { Charger, Dataset, Fault, Interval, Issue, IssueKind, Session, Ticket } from "./types";
@@ -28,7 +28,6 @@ export function cleanExport(raw: RawExport): Dataset {
     area: s.area,
     lat: s.lat,
     lng: s.lng,
-    openedOn: s.opened_on,
     pricePerKwh: s.price_per_kwh_bdt,
     chargers: chargersByStation.get(s.station_id) ?? [],
   }));
@@ -135,7 +134,7 @@ function buildChargers(raw: RawExport, sessions: Session[]) {
     overlappingSessions += overlaps;
     return {
       id: c.charger_id,
-      label: c.charger_id.split("-").at(-1) ?? c.charger_id,
+      label: chargerLabel(c.charger_id),
       stationId: c.station_id,
       type: c.type,
       powerKw: Number(/(\d+)kW$/.exec(c.type)?.[1] ?? 0),

@@ -10,7 +10,7 @@ import { sessionsIn } from "@/lib/usage";
 import { useDashboard } from "@/lib/use-dashboard";
 import { SessionTable } from "./session-table";
 
-const PAGE = 25;
+const PAGE = 10;
 
 export function SessionsPanel({ station }: { station: Station }) {
   const { ds, filters, filtered, clearFilters } = useDashboard();
