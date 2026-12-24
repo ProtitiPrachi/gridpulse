@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { describe as describeSituation, type Situation } from "@/lib/reason";
-import { isSilent, rankStations, stationHealth, type Status } from "@/lib/status";
+import { isSilent, rankStations, stationHealth, type Status, stoppedBefore } from "@/lib/status";
 import { DAY, HOUR } from "@/lib/time";
 import type { Charger, Fault } from "@/lib/types";
 import { ds } from "./fixture";
@@ -61,7 +61,7 @@ describe("wording", () => {
     ticket: technician ? { id: "T", technician, status: "open", createdAt: ds.now } : null,
   });
   const say = (change: Partial<Situation>) => describeSituation({
-    station: offline.station, offline: false, silent: [], silentSince: null, leadFault: null, leadFaults: [], openFaultCount: 0, ...change,
+    station: offline.station, offline: false, silent: [], silentSince: null, leadFault: null, leadFaults: [], openFaultCount: 0, otherCriticals: 0, ...change,
   });
   const faults = (...list: Fault[]) => say({ leadFault: list[0], leadFaults: list, openFaultCount: list.length });
 
@@ -76,6 +76,20 @@ describe("wording", () => {
       reason: "Critical connector fault on C3 since 17 Dec, nobody assigned.", shortReason: "Connector fault, unassigned",
     });
     expect(faults(fault("C3", "Rakib", "high")).reason).toBe("High-severity connector fault on C3 since 17 Dec, Rakib assigned.");
+  });
+  it("mentions a critical fault somebody already has", () => {
+    expect(ranked.find((h) => h.station.id === "ST-022")?.reason)
+      .toBe("Critical payment terminal fault on C1 since 5 Dec, nobody assigned. 1 more critical fault already assigned.");
+  });
+  it("mentions a silent charger beside a fault", () => {
+    const one = fault("C3", "Rakib");
+    expect(say({ leadFault: one, leadFaults: [one], openFaultCount: 1, silent: ["C1"] }).reason)
+      .toBe("Critical connector fault on C3 since 17 Dec, Rakib assigned. C1 stopped selling.");
+  });
+  it("knows whether a station had stopped by a date", () => {
+    expect(stoppedBefore(ds, offline.station, ds.now)).toBe(offline.since);
+    expect(stoppedBefore(ds, offline.station, ds.now - 10 * DAY)).toBeNull();
+    expect(stoppedBefore(ds, ranked[1].station, ds.now)).toBeNull();
   });
   it("explains several faults", () => {
     expect(faults(fault("C2", null), fault("C1", null))).toEqual({

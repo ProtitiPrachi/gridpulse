@@ -117,7 +117,7 @@ function Leaders({ marks }: { marks: Mark[] }) {
         if (distance < Math.max(LEADER_FROM, edge)) return null;
         const start = edge / distance;
         return (
-          <g key={health.station.id}>
+          <g key={health.station.id} opacity={health.status === "healthy" ? 0.5 : 1}>
             <line x1={x + (homeX - x) * start} y1={y + (homeY - y) * start} x2={homeX} y2={homeY} className="stroke-muted" />
             <circle cx={homeX} cy={homeY} r={1.5} className="fill-muted" />
           </g>

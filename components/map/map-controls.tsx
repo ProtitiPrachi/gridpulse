@@ -74,9 +74,8 @@ export function DemandLegend({ most, top, slot, onClear }: DemandLegendProps) {
   return (
     <div className="grid gap-2 rounded-lg bg-surface px-3 py-2 text-xs text-muted shadow-lg">
       <Row>
-        <span className="size-2 rounded-full border border-muted" />
         <span className="size-10 rounded-full border border-muted" />
-        {plural(most, "session")}
+        Largest: {plural(most, "session")}
       </Row>
       <Row>
         0%

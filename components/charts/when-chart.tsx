@@ -3,9 +3,9 @@
 import { useMemo } from "react";
 import { EmptyNote } from "@/components/states/empty-note";
 import { formatPercent } from "@/lib/format";
-import { heatmap, peak, sessionsIn } from "@/lib/metrics";
+import { heatmap, peak } from "@/lib/metrics";
 import { emptyMessage, rangeNote, scaleTop, whenTitle } from "@/lib/overview";
-import { useDashboard } from "@/lib/use-dashboard";
+import { useDashboard, useHasSessions } from "@/lib/use-dashboard";
 import { ChartCaption, ChartPanel } from "./chart-panel";
 import { Heatmap } from "./heatmap";
 import { LEVEL_CLASS } from "@/components/ui/level-class";
@@ -13,11 +13,8 @@ import { LEVEL_CLASS } from "@/components/ui/level-class";
 /** When charging demand is highest, by weekday and two-hour block. */
 export function WhenChart() {
   const { ds, stations, filters, filtered, clearFilters } = useDashboard();
+  const hasSessions = useHasSessions();
   const cells = useMemo(() => heatmap(stations, filters.range), [stations, filters.range]);
-  const hasSessions = useMemo(
-    () => sessionsIn(ds, stations.map((s) => s.id), filters.range).length > 0,
-    [ds, stations, filters.range],
-  );
   const busiest = peak(cells);
 
   if (!hasSessions || !busiest) {

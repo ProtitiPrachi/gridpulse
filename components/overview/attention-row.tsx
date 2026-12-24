@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ChargerRing } from "@/components/ui/charger-ring";
-import { formatElapsed } from "@/lib/format";
+import { formatElapsed, formatTaka } from "@/lib/format";
 import { useHighlight } from "@/lib/highlight-context";
 import type { StationHealth } from "@/lib/status";
 import { useDashboard } from "@/lib/use-dashboard";
@@ -16,11 +16,11 @@ interface AttentionRowProps {
   compact?: boolean;
 }
 
-/** One station: its ring, what is wrong, and for how long. Hovering it also marks its ring on the map. */
+/** One station: its ring, what is wrong, for how long, and what its chargers usually sell in a day. Hovering it also marks its ring on the map. */
 export function AttentionRow({ health, index, compact = false }: AttentionRowProps) {
   const { href } = useDashboard();
   const { highlighted, setHighlighted } = useHighlight();
-  const { station, shortReason, age, chargers } = health;
+  const { station, shortReason, age, chargers, revenuePerDay } = health;
   const active = highlighted === station.id;
   const mark = () => setHighlighted(station.id);
   const unmark = () => setHighlighted(null);
@@ -37,7 +37,10 @@ export function AttentionRow({ health, index, compact = false }: AttentionRowPro
           <span className="block font-semibold">{station.name}</span>
           <span className="block text-muted">{shortReason}</span>
         </span>
-        {age !== null && <span className="text-muted">{formatElapsed(age)}</span>}
+        <span className="text-right text-muted">
+          {age !== null && <span className="block">{formatElapsed(age)}</span>}
+          {revenuePerDay > 0 && <span className="block text-xs">{formatTaka(revenuePerDay)}</span>}
+        </span>
       </Link>
     </li>
   );

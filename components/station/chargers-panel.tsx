@@ -8,7 +8,7 @@ import type { ChargerHealth, ChargerState, StationHealth } from "@/lib/status";
 const STATE_WORDS: Record<ChargerState, string> = {
   down: "Stopped selling",
   critical: "Critical fault, unassigned, still selling",
-  warning: "Fault, can wait",
+  warning: "Fault, less urgent",
   ok: "Working",
 };
 const STATE_CLASS: Record<ChargerState, string> = {
@@ -31,7 +31,7 @@ export function ChargersPanel({ health }: { health: StationHealth }) {
 
   return (
     <section aria-labelledby="chargers-title"
-      className="grid items-center gap-6 rounded-panel border border-line bg-surface p-6 shadow-panel lg:min-h-80 lg:grid-cols-3">
+      className="grid items-center gap-6 rounded-panel border border-line bg-surface p-6 shadow-panel lg:grid-cols-3">
       <div className="relative mx-auto">
         <ChargerRing states={states} size={224} cross={false} highlighted={marked} onHighlight={setMarked} />
         <p className="pointer-events-none absolute inset-0 grid place-content-center text-center">

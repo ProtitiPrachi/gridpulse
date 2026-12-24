@@ -13,6 +13,8 @@ export interface Situation {
   /** Open faults of the same severity as the lead fault, and assigned or unassigned like it. */
   leadFaults: Fault[];
   openFaultCount: number;
+  /** Critical faults somebody already has, beside a lead fault nobody has. */
+  otherCriticals: number;
 }
 
 interface Wording {
@@ -45,21 +47,23 @@ function describeSilent({ station, silent, silentSince }: Situation): Wording {
   };
 }
 
-function describeFaults({ leadFaults }: Situation, lead: Fault): Wording {
+function describeFaults({ leadFaults, otherCriticals, silent }: Situation, lead: Fault): Wording {
+  const others = otherCriticals > 0 ? ` ${plural(otherCriticals, "more critical fault")} already assigned.` : "";
+  const quiet = silent.length > 0 ? ` ${joinWords(silent)} stopped selling.` : "";
   const level = lead.severity === "critical" ? "critical" : "high-severity";
   const where = joinWords([...new Set(leadFaults.map((f) => chargerLabel(f.chargerId)))].sort());
   const who = owner(leadFaults);
   if (leadFaults.length === 1) {
     const name = formatFault(lead.code);
     return {
-      reason: `${capitalize(level)} ${name.toLowerCase()} on ${where} since ${formatDay(lead.reportedAt)}, ${who}.`,
+      reason: `${capitalize(level)} ${name.toLowerCase()} on ${where} since ${formatDay(lead.reportedAt)}, ${who}.${others}${quiet}`,
       shortReason: `${name}, ${lead.ticket ? who : "unassigned"}`,
     };
   }
   const oldest = Math.min(...leadFaults.map((f) => f.reportedAt));
   const faults = `${leadFaults.length} ${level} faults`;
   return {
-    reason: `${faults} on ${where}, the oldest since ${formatDay(oldest)}, ${who}.`,
+    reason: `${faults} on ${where}, the oldest since ${formatDay(oldest)}, ${who}.${others}${quiet}`,
     shortReason: `${faults}, ${leadFaults.every((f) => f.ticket) ? "all assigned" : "unassigned"}`,
   };
 }

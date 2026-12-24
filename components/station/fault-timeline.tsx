@@ -21,8 +21,8 @@ export function FaultTimeline({ station }: { station: Station }) {
         {entries.length === 0 ? (
           <EmptyNote message={`No faults ${duringRange(filters.range)}.`} onClear={filtered ? clearFilters : undefined} />
         ) : (
-          // Focusable, so the list can be scrolled from the keyboard.
-          <ol tabIndex={0} aria-labelledby="faults-title" className="min-h-0 rounded-sm lg:overflow-y-auto lg:pr-4">
+          // Focusable, so the list can be scrolled from the keyboard. It fades at the bottom to show there is more.
+          <ol tabIndex={0} aria-labelledby="faults-title" className="min-h-0 rounded-sm lg:overflow-y-auto lg:pr-4 lg:pb-8 lg:[mask-image:linear-gradient(to_bottom,black_calc(100%-32px),transparent)]">
             {entries.map((entry) => (
               <Entry key={entry.fault.id} entry={entry} note={notes.get(entry.fault.id)?.[0].reason} />
             ))}

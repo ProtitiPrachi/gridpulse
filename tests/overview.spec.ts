@@ -23,6 +23,26 @@ test("choosing an area on a station page keeps the dates", async ({ page }) => {
   await expect(page).toHaveURL(/\/\?area=Banani&from=2026-12-01&to=2026-12-07$/);
 });
 
+test("Back undoes a filter", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("combobox", { name: "Area" }).click();
+  await page.getByRole("option", { name: "Banani" }).click();
+  await expect(page).toHaveURL(/area=Banani/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("combobox", { name: "Area" })).toContainText("All areas");
+});
+
+test("loading, empty and error states explain themselves", async ({ page }) => {
+  await page.goto("/?demo=loading");
+  await expect(page.getByRole("status")).toBeVisible();
+  await page.goto("/?demo=empty");
+  await expect(page.getByText("No revenue to compare")).toBeVisible();
+  await page.goto("/?demo=error");
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("region", { name: "Needs attention" })).toBeVisible();
+});
+
 for (const path of ["/", "/stations/ST-018"]) {
   test(`${path} has no automatic accessibility failures`, async ({ page }) => {
     await page.goto(path);

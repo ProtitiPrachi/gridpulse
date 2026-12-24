@@ -112,7 +112,7 @@ Shared: title `text-lg font-semibold` that states the finding, then at most one 
 
 **When.** 7 rows by 12 columns, `gap-0.5`, cells 20 high, `rounded-sm`. Weekdays left, 00:00, 06:00, 12:00, 18:00 below. Six equal steps from 0 to the largest cell rounded up to the next 5%; the ramp beside the measure shows both ends. Cells are buttons in one roving tab stop, arrow keys move. Pressing a cell sets the hours for Demand mode and switches the map to it; pressing it again clears. Selected: 2px `ink` outline, offset 1. A weekday missing from the range (`days: 0`) is an empty cell with a `line` border. Touch: cells 44 high.
 
-**Where.** The two least used and the most used from `areaCapacity`, so both ends of the title have a bar. One bar each, 12 high and full width: pale `demand-1` = share of charger time unused, `demand-4` = in use, so dark means busy as it does in the heatmap. Name left, share unused right, bold. Hours a day are in the popover. "All areas" opens the full list in a popover. With one area selected the rows are its stations. Every station counts; the popover says when one of them has stopped selling.
+**Where.** All areas from `areaCapacity`, least used first; with one area selected, its stations. One 20 high row each, a link: name left, a 10 dot in `demand-4` on a hairline, share of charger time unused right, bold. Dots, not bars, because the shares are close: the scale runs between two round values from the data (80% to 90% by default), both printed. Unused hours a day are in the hover title. Every station counts; with a filter on, a line under the chart names one that has stopped selling.
 
 ## 7. Header
 
@@ -127,7 +127,7 @@ The date range does not touch health or the week. That is said by the words "now
 |---|---|
 | 48 | "Back to overview" left; "Previous" and "Next" with station names right |
 | 88 | Name `text-2xl`, area in `muted` beside it; below, status shape and word, then `health.reason` in `text-lg` |
-| Hero panel, 320 | One column: the 224 ring. Two columns: charger rows |
+| Hero panel | One column: the 224 ring. Two columns: charger rows |
 | Panel, 320 | Two columns: 30-day trend. One column: timeline, scrolls inside |
 | Panel | Sessions table, 10 rows, then "Show more" |
 
@@ -160,11 +160,11 @@ Sentence case, no em dashes, names as in the data. A charger with no sessions ha
 | Header | GridPulse / All areas / As of {20 Dec, 00:00} / Clear filters |
 | Map | Health / Demand / Open station / Close / Zoom in / Zoom out |
 | Demand legend | sessions / in use / All hours / Clear |
-| List | Needs attention / by sales at risk |
-| Charts | This week / Last week / Time in use / Time unused / All areas |
-| Station | Back to overview / Previous / Next / Chargers / Sessions each day / Faults and repairs / Recent sessions / Show more |
+| List | Needs attention / by sales at risk a day |
+| Charts | This week / Last week / Time in use / Time unused |
+| Station | Back to overview / Previous / Next / Chargers / About 9 sessions a day, or No sessions since 16 Dec / Faults and repairs / Recent sessions / Show more |
 | Status words | Critical / Warning / Healthy |
-| Charger states | Stopped selling / Critical fault, unassigned, still selling / Critical fault, assigned / Fault, can wait / Working |
+| Charger states | Stopped selling / Critical fault, unassigned, still selling / Critical fault, assigned / Fault, less urgent / Working |
 | Loading | Loading station data |
 | Error | **The station data did not load.** {reason} / Try again |
 | Tiles failed | The street map did not load. Stations are still in their places. |
@@ -205,7 +205,7 @@ The page sets `intro` on its root once per visit (session storage). Without it n
 | *Any time after* | | | |
 | Hover partner | `partner` with `data-dimmed`; `scale-*` on the partner | 0 | 200 |
 | Select a station | `map.easeTo`, 600; card `card-rise` | 320 | 280 |
-| Filter change | `morph` on bars, circles and cells; Recharts `animationDuration={250}` | 0 | 250 |
+| Filter change | `morph` on dots, circles and cells; Recharts `animationDuration={250}` | 0 | 250 |
 | Expander | none, it opens at once | | |
 
 Text is readable from the first frame and numbers never count up. Under reduced motion CSS stops everything; also pass `duration: 0` to MapLibre and `isAnimationActive={false}` to Recharts.

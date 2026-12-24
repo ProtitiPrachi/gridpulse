@@ -3,7 +3,8 @@
 import { useMemo } from "react";
 import { EmptyNote } from "@/components/states/empty-note";
 import { formatRange } from "@/lib/format";
-import { duringRange, trendDays } from "@/lib/station";
+import { duringRange, trendDays, trendTitle } from "@/lib/station";
+import { stoppedBefore } from "@/lib/status";
 import type { Severity, Station } from "@/lib/types";
 import { faultsIn } from "@/lib/usage";
 import { useDashboard } from "@/lib/use-dashboard";
@@ -27,9 +28,9 @@ export function TrendPanel({ station }: { station: Station }) {
 
   return (
     <section aria-labelledby="trend-title" className="flex min-w-0 flex-col p-6 lg:col-span-2 lg:min-h-80">
-      <h2 id="trend-title" className="text-lg font-semibold">Sessions each day</h2>
+      <h2 id="trend-title" className="text-lg font-semibold">{trendTitle(days, stoppedBefore(ds, station, range.end))}</h2>
       <div className="flex flex-wrap items-center gap-x-4 text-xs text-muted">
-        <span>{formatRange(range)}</span>
+        <span>Sessions each day, {formatRange(range)}</span>
         {KEY.filter((k) => faults.some((f) => k.matches.includes(f.severity))).map((k) => (
           <span key={k.word} className="flex items-center gap-1"><FaultMark severity={k.severity} />{k.word}</span>
         ))}

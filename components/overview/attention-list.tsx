@@ -25,7 +25,7 @@ export function AttentionList() {
       className="flex min-h-0 flex-col border-line px-6 pb-3 pt-5 max-lg:border-t lg:border-l">
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="attention-title" className="text-lg font-semibold">Needs attention</h2>
-        {urgent.length > 1 && <p className="text-xs text-muted">by sales at risk</p>}
+        {urgent.length > 1 && <p className="text-xs text-muted">by sales at risk a day</p>}
       </div>
       {/* Runs to the panel's edges, so a hovered row can be wider than its text. */}
       <div ref={scroller} className="-mx-6 min-h-0 flex-1 px-6 lg:overflow-y-auto">

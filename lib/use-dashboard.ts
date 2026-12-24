@@ -6,6 +6,7 @@ import { useDataset } from "./data-context";
 import type { Slot } from "./demand";
 import { isDefault, resolveFilters, resolveSlot, toDay } from "./filters";
 import { rankStations } from "./status";
+import { sessionsIn } from "./usage";
 import { DAY } from "./time";
 import type { Interval } from "./types";
 
@@ -22,6 +23,9 @@ const params = {
 };
 
 const withParams = createSerializer(params);
+
+/** For changes a person would expect the Back button to undo. */
+const UNDOABLE = { history: "push" } as const;
 
 /** Everything the two pages share: the filters in the URL and the slice of data they select. */
 export function useDashboard() {
@@ -40,20 +44,20 @@ export function useDashboard() {
     [query.weekday, query.block, filters.range],
   );
 
-  const setArea = useCallback((next: string | null) => setQuery({ area: next, station: null }), [setQuery]);
+  const setArea = useCallback((next: string | null) => setQuery({ area: next, station: null }, UNDOABLE), [setQuery]);
   const setRange = useCallback(
     (range: Interval | null) =>
-      setQuery({ from: range && toDay(range.start), to: range && toDay(range.end - DAY) }),
+      setQuery({ from: range && toDay(range.start), to: range && toDay(range.end - DAY) }, UNDOABLE),
     [setQuery],
   );
   const setView = useCallback((view: "health" | "demand") => setQuery({ view }), [setQuery]);
   const selectStation = useCallback((station: string | null) => setQuery({ station }), [setQuery]);
   // Closes the open station too, so the map moves back out to show the hours everywhere.
   const selectSlot = useCallback(
-    (next: Slot | null) => setQuery({ weekday: next?.weekday ?? null, block: next?.block ?? null, station: null }),
+    (next: Slot | null) => setQuery({ weekday: next?.weekday ?? null, block: next?.block ?? null, station: null }, UNDOABLE),
     [setQuery],
   );
-  const clearFilters = useCallback(() => setQuery({ area: null, from: null, to: null, station: null, weekday: null, block: null }), [setQuery]);
+  const clearFilters = useCallback(() => setQuery({ area: null, from: null, to: null, station: null, weekday: null, block: null }, UNDOABLE), [setQuery]);
 
   /**
    * Adds the current filters to a path, so they survive moving between pages. `changes` replaces some of them.
@@ -67,4 +71,13 @@ export function useDashboard() {
     view: query.view, slot, selected: query.station,
     setArea, setRange, setView, selectStation, selectSlot, clearFilters,
   };
+}
+
+/** False when the filters leave nothing to draw. Apart from useDashboard, because only the charts need it. */
+export function useHasSessions(): boolean {
+  const { ds, stations, filters } = useDashboard();
+  return useMemo(
+    () => sessionsIn(ds, stations.map((s) => s.id), filters.range).length > 0,
+    [ds, stations, filters.range],
+  );
 }

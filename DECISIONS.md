@@ -8,7 +8,7 @@ Small choices made while building, newest last.
 4. **Packages.** Added tsx, to run `scripts/audit.ts`, and Noto Sans Bengali, because IBM Plex Sans has no ৳. Removed motion, date-fns and @date-fns/tz: CSS and a few lines in `lib/time.ts` did the job.
 5. **One silent charger is a warning, a fully silent station is critical.** Checked against every earlier day: single chargers gave 19 false alarms in 3,956 checks, whole stations gave none.
 6. **Areas are ranked by share of time unused, not by unused hours.** Hours mostly follow how many chargers an area has.
-7. **Every station counts in unused capacity,** also one that has stopped selling. Leaving Dhanmondi Plaza 18 out dropped its busy weeks too, and made Dhanmondi look less used than it was (86.1% unused, not 84.2%). The full list says when a stopped station is included.
+7. **Every station counts in unused capacity,** also one that has stopped selling. Leaving Dhanmondi Plaza 18 out dropped its busy weeks too, and made Dhanmondi look less used than it was (86.1% unused, not 84.2%). With a filter on, a line under the chart names a stopped station.
 8. **"N records set aside" counts only the excluded duplicates.** Corrected and marked records are still in the totals and are explained in the same menu.
 9. **`?demo=` states are made in one place, `useDataState`,** so the pages do not know about them.
 10. **The Demand map has its own colour scale.** From 18:00 to 20:00 the busiest station is 50% in use and the whole network about 30%, so sharing one scale would wash out either the map or the heatmap. Each shows its own ends.
@@ -22,4 +22,7 @@ Small choices made while building, newest last.
 18. **Only the station trend has a tint under its line.** It starts at zero. The week chart does not, so a filled area there would exaggerate the difference.
 19. **Station health is worked out once per dataset** and kept, because many parts of the page ask for it.
 20. **The key to the rings is behind a button on the map.** The list beside the map already says each problem in words, and an open key would add a dozen words to the first screen.
-21. **The list says "by sales at risk".** Without it the ages (3 days, 10 days, 16 hours) looked like a random order. A station where everything stopped always comes first.
+21. **The list says "by sales at risk a day" and shows the amounts.** Without it the ages (3 days, 10 days, 16 hours) looked like a random order. A station where everything stopped always comes first.
+22. **Dots replaced the bars in Where.** The areas run from 82.8% to 87.5% unused, so bars from zero all looked the same. A dot shows position, not length, so its scale can start at 80% without misleading, and both ends are printed. All eight areas now fit, so the "All areas" popup is gone; each row links to its stations.
+23. **Back undoes a filter or a time slot.** Before, it left the page. Opening a station on the map still replaces the address, or Back would step through every ring pressed.
+24. **The first screen has a few more words than the target of 90,** because all eight area names are the chart's own data.

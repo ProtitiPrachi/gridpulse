@@ -84,6 +84,12 @@ export function stationHealth(ds: Dataset, station: Station): StationHealth {
   return health;
 }
 
+/** When a station that sells nothing now made its last sale, if that was before `at`. Otherwise null. */
+export function stoppedBefore(ds: Dataset, station: Station, at: number): number | null {
+  const { offline, since } = stationHealth(ds, station);
+  return offline && since !== null && since < at ? since : null;
+}
+
 function workOutHealth(ds: Dataset, station: Station): StationHealth {
   const openFaults = ds.faults
     .filter((f) => f.stationId === station.id && isOpenAt(f, ds.now))
@@ -117,6 +123,7 @@ function workOutHealth(ds: Dataset, station: Station): StationHealth {
       station, offline, silentSince, leadFault, leadFaults,
       silent: down.map((c) => c.charger.label),
       openFaultCount: openFaults.length,
+      otherCriticals: openFaults.filter((f) => f.severity === "critical" && !leadFaults.includes(f)).length,
     }),
   };
 }

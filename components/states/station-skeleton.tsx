@@ -1,7 +1,7 @@
 import { Block, SkeletonPage } from "./skeleton-parts";
 
 const FOUR = [0, 1, 2, 3];
-const panel = "mt-4 grid rounded-panel border border-line bg-surface p-6 lg:min-h-80 lg:grid-cols-3";
+const panel = "mt-4 grid rounded-panel border border-line bg-surface p-6 lg:grid-cols-3";
 
 /** The station page's own panels (DESIGN.md section 8), so nothing jumps when the data lands. */
 export function StationSkeleton() {
@@ -19,7 +19,7 @@ export function StationSkeleton() {
           {FOUR.map((row) => <Block key={row} className="h-6" />)}
         </div>
       </div>
-      <div className={`${panel} gap-6`}>
+      <div className={`${panel} gap-6 lg:min-h-80`}>
         <Block className="min-h-60 lg:col-span-2" /><Block className="min-h-60" />
       </div>
     </SkeletonPage>

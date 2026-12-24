@@ -45,7 +45,7 @@ export function SessionTable({ sessions, sort, onSort, notes }: SessionTableProp
       </thead>
       <tbody>
         {sessions.map((s) => (
-          <tr key={s.id} className="h-10 even:bg-ground *:first:rounded-l-md *:first:pl-3 *:last:rounded-r-md max-lg:*:nth-5:rounded-r-md max-lg:*:nth-5:pr-3">
+          <tr key={s.id} className="h-10 border-b border-line *:first:pl-3 max-lg:*:nth-5:pr-3">
             <td>
               {formatDateTime(s.start)}
               {notes.get(s.id)?.map(({ tag, reason }) => (

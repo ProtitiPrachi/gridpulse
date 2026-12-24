@@ -1,5 +1,5 @@
 import { SEVERITY_RANK } from "./definitions";
-import { formatRange } from "./format";
+import { formatDay, formatRange, plural } from "./format";
 import { daily } from "./metrics";
 import { isOpenAt, rankStations, type StationHealth } from "./status";
 import { DAY } from "./time";
@@ -120,4 +120,13 @@ export function recordNotes(issues: Issue[], stationId: string): Map<string, { t
     notes.set(recordId, [...(notes.get(recordId) ?? []), { tag: TAGS[kind], reason }]);
   }
   return notes;
+}
+
+/** The finding above the trend: when the sessions stopped, or how many there are on a usual day. */
+export function trendTitle(days: TrendDay[], stoppedAt: number | null): string {
+  const total = days.reduce((sum, d) => sum + d.sessions, 0);
+  if (total === 0) return "Sessions each day";
+  if (stoppedAt !== null) return `No sessions since ${formatDay(stoppedAt)}`;
+  const mean = Math.round(total / days.length);
+  return mean === 0 ? "Less than one session a day" : `About ${plural(mean, "session")} a day`;
 }

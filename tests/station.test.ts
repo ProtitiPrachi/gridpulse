@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  duringRange, faultHistory, minutesOf, overviewLink, placeInOrder, recordNotes, sortSessions, trendDays,
+  duringRange, faultHistory, minutesOf, overviewLink, placeInOrder, recordNotes, sortSessions, trendDays, trendTitle,
 } from "@/lib/station";
 import { rankStations } from "@/lib/status";
 import { DAY, parseLocal } from "@/lib/time";
@@ -52,6 +52,15 @@ describe("faultHistory", () => {
     expect(history.slice(firstFixed).some((e) => e.openNow)).toBe(false);
     const times = history.slice(firstFixed).map((e) => e.fault.reportedAt);
     expect(times).toEqual(times.toSorted((a, b) => b - a));
+  });
+});
+
+describe("trendTitle", () => {
+  it("says when sessions stopped, or how many are usual", () => {
+    const days = trendDays(ds, ds.stations[0], ds.window);
+    expect(trendTitle(days, null)).toBe(`About ${Math.round(days.reduce((sum, d) => sum + d.sessions, 0) / 30)} sessions a day`);
+    expect(trendTitle(days, ds.now - 3 * DAY)).toBe("No sessions since 17 Dec");
+    expect(trendTitle([], null)).toBe("Sessions each day");
   });
 });
 

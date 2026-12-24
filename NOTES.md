@@ -2,15 +2,15 @@
 
 ## How the layout answers the three questions
 
-**Is the network healthy, and who needs help first?** The page opens with a sentence, not a set of totals: "Five stations need a technician today. Start with Dhanmondi Plaza 18." The map shows where, and the list beside it says why. Each station is a ring with one segment per charger, so a charger with a serious problem stands out; a cross means the whole station has stopped selling. The same ring is used on every page.
+**Is the network healthy, and who needs help first?** The page opens with a sentence, not a set of totals: "Five stations need a technician today. Start with Dhanmondi Plaza 18." The map shows where, and the list beside it says why. Each station is a ring with one segment per charger, so a charger with a serious problem stands out; a cross means the whole station has stopped selling. The list ranks by the sales at risk each day.
 
 **How is this week against last week?** Revenue is the only large number (৳4.88M, up 3.4%). Two lines show that Thursday and Friday made most of the difference. The axis starts at ৳600k, not zero, and both ends are labelled.
 
-**Where and when is demand highest, and what is unused?** A weekday by two-hour grid shows the peak, 18:00 to 20:00 every day. Pressing a cell shows those hours on the map. Bars rank areas by the share of charger time unused, because total hours mostly follow how many chargers an area has.
+**Where and when is demand highest, and what is unused?** A weekday by two-hour grid shows the peak, 18:00 to 20:00 every day. Pressing a cell shows those hours on the map. Dots compare all eight areas by share of charger time unused, because total hours mostly follow how many chargers an area has. Bars from zero looked identical; dots show position, so the labelled scale can start at 80%.
 
 ## Two decisions
 
-**A map with a short list, not a row of number cards.** Cards give every number the same weight, and the manager's first question is "where do I send someone?". I also set aside a table-first page (hides geography) and a dark control room (tiring for a morning read).
+**A map with a short list, not a row of number cards.** Cards give every number the same weight, and the manager's first question is "where do I send someone?". The cost: crowded rings are nudged off their true place. I also set aside a table (hides geography) and a dark theme (tiring).
 
 **A charger counts as down when it stops selling, not when it has a fault.** The export has no charger status, and 40 of the 41 chargers with an open fault kept selling after it was reported. "Stopped selling" means no session for 24 hours and for 1.5 times the charger's longest earlier gap. 24 hours alone would have wrongly flagged 73 chargers that later sold again.
 
