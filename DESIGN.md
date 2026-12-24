@@ -112,7 +112,7 @@ Shared: title `text-lg font-semibold` that states the finding, then at most one 
 
 **When.** 7 rows by 12 columns, `gap-0.5`, cells 20 high, `rounded-sm`. Weekdays left, 00:00, 06:00, 12:00, 18:00 below. Six equal steps from 0 to the largest cell rounded up to the next 5%; the ramp beside the measure shows both ends. Cells are buttons in one roving tab stop, arrow keys move. Pressing a cell sets the hours for Demand mode and switches the map to it; pressing it again clears. Selected: 2px `ink` outline, offset 1. A weekday missing from the range (`days: 0`) is an empty cell with a `line` border. Touch: cells 44 high.
 
-**Where.** Top three from `areaCapacity`. One bar each, 12 high and full width: pale `demand-1` = share of charger time unused, `demand-4` = in use, so dark means busy as it does in the heatmap. Name left, share unused right, bold. Hours a day are in the popover. "All areas" opens the full list in a popover. With one area selected the rows are its stations. Offline stations are left out: broken is not spare.
+**Where.** Top three from `areaCapacity`. One bar each, 12 high and full width: pale `demand-1` = share of charger time unused, `demand-4` = in use, so dark means busy as it does in the heatmap. Name left, share unused right, bold. Hours a day are in the popover. "All areas" opens the full list in a popover. With one area selected the rows are its stations. Every station counts; the popover says when one of them has stopped selling.
 
 ## 7. Header
 
@@ -185,7 +185,7 @@ Sentence case, no em dashes, names as in the data. A charger with no sessions ha
 - `shortReason`: "All 3 chargers stopped selling", "2 of 4 chargers stopped selling", "Connector fault, unassigned", "2 critical faults, unassigned", "Overheating, Rakib assigned".
 - Week title: "Revenue up 3.4% on last week", "Revenue down 2.1% on last week", "Revenue level with last week" (under 0.5% either way), "No revenue last week" (nothing to compare).
 - When title: "Busiest from 18:00 to 20:00", or "Busiest on Friday, 18:00 to 20:00" when one day leads. Empty: "No sessions from {6 Dec} to {8 Dec}."
-- Where title: "{Mirpur} used least, {Bashundhara} most". Empty: "Every station in {area} is out of service."
+- Where title: "{Mirpur} used least, {Bashundhara} most".
 - Charts change with the range: append ", {13 Dec} to {19 Dec}" to the 12px line when it is not the default.
 - Station link in the headline: the UI finds `ranked[0].station.name` inside `detail` and links it.
 

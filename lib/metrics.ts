@@ -1,5 +1,4 @@
 import { WEEK_MS } from "./definitions";
-import { stationHealth } from "./status";
 import { DAY, HOUR } from "./time";
 import type { Dataset, Interval, Station } from "./types";
 import { chargersOf, sessionsIn, utilization } from "./usage";
@@ -65,10 +64,9 @@ export function daily(ds: Dataset, stations: Station[], range: Interval): DayPoi
   return points;
 }
 
-/** Unused charger time by area, most unused first. Offline stations are left out: broken is not spare. */
-export function areaCapacity(ds: Dataset, stations: Station[], range: Interval): AreaCapacity[] {
-  const working = stations.filter((s) => !stationHealth(ds, s).offline);
-  return [...Map.groupBy(working, (s) => s.area)]
+/** Unused charger time by area, most unused first. Every station counts, also one that has stopped selling. */
+export function areaCapacity(stations: Station[], range: Interval): AreaCapacity[] {
+  return [...Map.groupBy(stations, (s) => s.area)]
     .map(([area, members]): AreaCapacity => {
       const chargers = chargersOf(members);
       const used = utilization(chargers, range);

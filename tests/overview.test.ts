@@ -46,8 +46,8 @@ describe("when", () => {
 describe("where", () => {
   it("lists areas, or the stations of one area", () => {
     const range = thisWeek(ds);
-    expect(capacityRows(areaCapacity(ds, ds.stations, range), range, null)).toHaveLength(8);
-    const areas = areaCapacity(ds, inArea("Mohakhali"), range);
+    expect(capacityRows(areaCapacity(ds.stations, range), range, null)).toHaveLength(8);
+    const areas = areaCapacity(inArea("Mohakhali"), range);
     const rows = capacityRows(areas, range, "Mohakhali");
     expect(rows).toHaveLength(5);
     expect(rows.reduce((sum, r) => sum + r.idleHoursPerDay, 0)).toBeCloseTo(areas[0].idleChargerHours / 7);

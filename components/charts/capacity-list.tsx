@@ -8,7 +8,7 @@ import type { CapacityRow } from "@/lib/overview";
 interface CapacityListProps {
   rows: CapacityRow[];
   kind: "area" | "station";
-  /** Stations left out because nothing there works. */
+  /** Counted stations where every charger has stopped selling. */
   silent: number;
 }
 
@@ -43,7 +43,7 @@ export function CapacityList({ rows, kind, silent }: CapacityListProps) {
             </table>
             {silent > 0 && (
               <p className="border-t border-line py-2 text-xs text-muted">
-                {plural(silent, "station")} that stopped selling left out: broken, not spare.
+                Includes {plural(silent, "station")} that stopped selling.
               </p>
             )}
           </div>

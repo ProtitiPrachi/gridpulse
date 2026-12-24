@@ -102,12 +102,14 @@ describe("stationDemand", () => {
 });
 
 describe("areaCapacity", () => {
-  const areas = areaCapacity(ds, ds.stations, ds.window);
-  it("lists the least used area first and leaves the offline station out", () => {
+  const areas = areaCapacity(ds.stations, ds.window);
+  it("lists the least used area first and counts every station", () => {
     expect(areas).toHaveLength(8);
     expect(areas[0].area).toBe("Mirpur");
     expect(areas.map((a) => a.utilization)).toEqual(areas.map((a) => a.utilization).sort((a, b) => a - b));
-    expect(areas.find((a) => a.area === "Dhanmondi")?.stations.map((s) => s.station.id)).not.toContain("ST-018");
+    expect(areas.flatMap((a) => a.stations)).toHaveLength(40);
+    expect(areas.reduce((sum, a) => sum + a.chargers, 0)).toBe(172);
+    expect(areas.find((a) => a.area === "Dhanmondi")?.utilization).toBeCloseTo(0.158, 3);
   });
   it("counts idle hours as available minus used", () => {
     for (const a of areas) expect(a.idleChargerHours).toBeCloseTo(a.chargers * 720 * (1 - a.utilization), 6);

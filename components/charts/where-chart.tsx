@@ -5,6 +5,7 @@ import { EmptyNote } from "@/components/states/empty-note";
 import { formatPercent } from "@/lib/format";
 import { areaCapacity, sessionsIn } from "@/lib/metrics";
 import { capacityRows, emptyMessage, rangeNote, whereTitle, type CapacityRow } from "@/lib/overview";
+import { stationHealth } from "@/lib/status";
 import { useDashboard } from "@/lib/use-dashboard";
 import { CapacityList } from "./capacity-list";
 import { ChartCaption, ChartPanel } from "./chart-panel";
@@ -15,21 +16,17 @@ const SHOWN = 3;
 export function WhereChart() {
   const { ds, stations, filters, filtered, clearFilters } = useDashboard();
   const { area, range } = filters;
-  const { rows, silent } = useMemo(() => {
-    const areas = areaCapacity(ds, stations, range);
-    const counted = areas.reduce((sum, a) => sum + a.stations.length, 0);
-    return { rows: capacityRows(areas, range, area), silent: stations.length - counted };
-  }, [ds, stations, range, area]);
+  const rows = useMemo(() => capacityRows(areaCapacity(stations, range), range, area), [stations, range, area]);
+  const silent = stations.filter((s) => stationHealth(ds, s).offline).length;
   const hasSessions = useMemo(
     () => sessionsIn(ds, stations.map((s) => s.id), range).length > 0,
     [ds, stations, range],
   );
 
-  if (!hasSessions || rows.length === 0) {
-    const message = hasSessions ? `Every station in ${area ?? "the network"} is out of service.` : emptyMessage(area, range);
+  if (!hasSessions) {
     return (
       <ChartPanel title="No spare capacity to show">
-        <EmptyNote message={message} onClear={filtered ? clearFilters : undefined} />
+        <EmptyNote message={emptyMessage(area, range)} onClear={filtered ? clearFilters : undefined} />
       </ChartPanel>
     );
   }
