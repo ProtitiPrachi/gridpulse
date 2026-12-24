@@ -32,7 +32,7 @@ export function WeekLines({ rows }: { rows: WeekRow[] }) {
   return (
     <div className="relative mt-auto pt-2 text-xs" style={{ "--delay": "800ms" } as CSSProperties}>
       <ResponsiveContainer width="100%" height={TOP + PLOT + AXIS}>
-        <LineChart data={rows} margin={{ top: TOP, right: 72, bottom: 0, left: -8 }}
+        <LineChart data={rows} margin={{ top: TOP, right: 72, bottom: 0, left: 0 }}
           aria-label="Revenue each day, this week and last week. Use the arrow keys to read each day.">
           <XAxis dataKey={weekday} height={AXIS} interval={0} tickLine={false} tickMargin={4}
             axisLine={{ className: "stroke-line" }} tick={{ className: "fill-muted" }} />

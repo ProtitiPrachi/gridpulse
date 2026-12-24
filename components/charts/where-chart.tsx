@@ -54,7 +54,7 @@ function CapacityBar({ row, first }: { row: CapacityRow; first: boolean }) {
     <li>
       <p className="flex justify-between gap-4">
         <span>{row.name}</span>
-        <strong className="font-semibold">{formatPercent(1 - row.utilization)}{first && " unused"}</strong>
+        <strong className="font-semibold">{formatPercent(1 - row.utilization, 1)}{first && " unused"}</strong>
       </p>
       <div aria-hidden="true" className="draw mt-1 flex h-3 gap-0.5" style={{ "--delay": "1000ms" } as CSSProperties}>
         <span className="morph rounded-sm bg-demand-1" style={{ width: `${(1 - row.utilization) * 100}%` }} />
