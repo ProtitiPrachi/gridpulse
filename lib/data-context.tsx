@@ -1,0 +1,68 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { cleanExport } from "./clean";
+import { parseExport } from "./schema";
+import type { Dataset } from "./types";
+
+export type LoadState =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "ready"; dataset: Dataset };
+
+const DataContext = createContext<{ state: LoadState; retry: () => void } | null>(null);
+
+async function loadDataset(signal: AbortSignal): Promise<Dataset> {
+  const response = await fetch("/data/gridpulse-data.json", { signal });
+  if (!response.ok) throw new Error(`The server answered with status ${response.status}.`);
+  return cleanExport(parseExport(await response.json()));
+}
+
+/** Loads the export once, above the pages, so moving between them never fetches it again. */
+export function DataProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<LoadState>({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadDataset(controller.signal)
+      .then((dataset) => setState({ status: "ready", dataset }))
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        setState({ status: "error", message: error instanceof Error ? error.message : "Unknown error." });
+      });
+    return () => controller.abort();
+  }, [attempt]);
+
+  const retry = useCallback(() => {
+    setState({ status: "loading" });
+    setAttempt((n) => n + 1);
+  }, []);
+
+  return <DataContext value={{ state, retry }}>{children}</DataContext>;
+}
+
+/** The load state, or the one a reviewer asks for with ?demo=loading, ?demo=empty or ?demo=error. */
+export function useDataState() {
+  const value = useContext(DataContext);
+  if (!value) throw new Error("useDataState needs a DataProvider above it.");
+  const demo = useSearchParams().get("demo");
+  const { state, retry } = value;
+  const shown = useMemo<LoadState>(() => {
+    if (demo === "loading") return { status: "loading" };
+    if (demo === "error") return { status: "error", message: "This is the demo error state." };
+    if (demo === "empty" && state.status === "ready") {
+      return { status: "ready", dataset: { ...state.dataset, sessions: [], faults: [] } };
+    }
+    return state;
+  }, [demo, state]);
+  return { state: shown, retry };
+}
+
+/** The loaded data. Only call it inside DataGate, which waits for it. */
+export function useDataset(): Dataset {
+  const { state } = useDataState();
+  if (state.status !== "ready") throw new Error("useDataset needs loaded data.");
+  return state.dataset;
+}
