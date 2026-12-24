@@ -28,3 +28,9 @@ Small choices made while building, newest last.
 24. **The first screen has about 113 words, over the target of 90.** The extra ones are all eight area names in the capacity chart, the sales behind the order of the list, "for" before each age, and the dates of the week. Each answered a question a reviewer had to ask.
 25. **The capacity chart shows hours as well as the share.** Mirpur has the highest share unused (87.5%) but the fewest unused hours (357 a day); Gulshan has the most (529). The share says which area is quietest, the hours how much there is to fill.
 26. **The ring key stays behind its button.** The list beside the map already says in words what each red ring means.
+27. **The date filter now changes revenue too.** It used to leave the chart on the last two weeks, so changing dates looked broken. Chosen days are compared with as many days before them; when the data does not reach back that far, the title gives the daily average instead. With no dates chosen it is still this week against last week.
+28. **From and To apply at once.** There was a "Show these days" button that was easy to miss. Moving one date past the other brings the other along.
+29. **Bars replaced the weekday by hour grid.** 84 cells were hard to read, and the peak is at the same hour every day. Twelve bars show the shape of the day from zero, and the weekday buttons keep the second question one press away. The title is always the tallest bar.
+30. **Each chart has its own card, and the urgent list has a red heading.** One shared panel felt crowded. The page is now about 70px taller than a 1440 by 900 screen, in exchange for the space.
+31. **An area has an "All areas" button beside the headline.** "Clear filters" also reset the dates, so there was no plain way back.
+32. **On the station page the ring names its chargers.** The one pointed at steps outwards and is named in the middle, and its row turns blue. The old grey row was hard to see.

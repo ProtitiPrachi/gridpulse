@@ -19,16 +19,16 @@ export function Overview() {
   const intro = useIntro();
   return (
     <HighlightProvider>
-      <div className={`mx-auto max-w-[1440px] px-6 pb-3 ${intro ? "intro" : ""}`}>
+      <div className={`mx-auto max-w-[1440px] px-6 pb-8 ${intro ? "intro" : ""}`}>
         <Headline />
-        <div className="grid overflow-hidden rounded-panel border border-line bg-surface shadow-panel lg:h-[464px] lg:grid-cols-[minmax(0,1fr)_376px] xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="grid gap-5 lg:h-[464px] lg:grid-cols-[minmax(0,1fr)_376px] xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <a href="#attention" className="skip-link">Skip the map</a>
-          <div id={MAP_ID} className="relative h-[440px] scroll-mt-20 lg:h-full">
+          <div id={MAP_ID} className="relative h-[440px] scroll-mt-20 overflow-hidden rounded-panel border border-line shadow-panel lg:h-full">
             <StationMap />
           </div>
           <AttentionList />
         </div>
-        <div className="mt-4 grid rounded-panel border border-line bg-surface divide-line max-lg:divide-y lg:min-h-[276px] lg:grid-cols-3 lg:divide-x">
+        <div className="mt-5 grid gap-5 lg:min-h-[300px] lg:grid-cols-3 lg:max-xl:gap-4">
           <WeekChart />
           <WhenChart />
           <WhereChart />

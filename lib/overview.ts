@@ -12,21 +12,23 @@ const LEVEL = 0.005;
 
 export type Direction = "up" | "down" | "level";
 
-export function weekTitle(change: number | null): { text: string; direction: Direction } {
-  if (change === null) return { text: "No revenue last week", direction: "level" };
-  if (Math.abs(change) < LEVEL) return { text: "Revenue level with last week", direction: "level" };
+/** `before` names the earlier period: "last week", or "the 5 days before". */
+export function weekTitle(change: number | null, before = "last week"): { text: string; direction: Direction } {
+  if (change === null) return { text: `No revenue ${before}`, direction: "level" };
+  if (Math.abs(change) < LEVEL) return { text: `Revenue level with ${before}`, direction: "level" };
   const direction = change > 0 ? "up" : "down";
-  return { text: `Revenue ${direction} ${formatPercent(Math.abs(change), 1)} on last week`, direction };
+  return { text: `Revenue ${direction} ${formatPercent(Math.abs(change), 1)} on ${before}`, direction };
 }
 
 export interface WeekRow {
   current: DayPoint;
-  previous: DayPoint;
+  /** null when the data has no earlier days to compare with. */
+  previous: DayPoint | null;
 }
 
-/** Puts the same weekday of both weeks in one row, so the two lines share an axis. */
-export const weekRows = (current: DayPoint[], previous: DayPoint[]): WeekRow[] =>
-  current.map((point, i) => ({ current: point, previous: previous[i] }));
+/** Puts the same day of both periods in one row, so the two lines share an axis. */
+export const weekRows = (current: DayPoint[], previous: DayPoint[] | null): WeekRow[] =>
+  current.map((point, i) => ({ current: point, previous: previous?.[i] ?? null }));
 
 /** 47,000 to 50,000: the next 1, 2 or 5 followed by zeros. */
 function roundStep(size: number): number {

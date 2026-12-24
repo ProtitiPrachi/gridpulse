@@ -29,7 +29,9 @@ export function AttentionRow({ health, to, index, compact = false }: AttentionRo
     <li className={index === undefined ? "" : "rise-text"} style={{ "--delay": `${500 + (index ?? 0) * 60}ms` } as CSSProperties}>
       <Link href={to}
         onPointerEnter={mark} onPointerLeave={unmark} onFocus={mark} onBlur={unmark}
-        className={`-mx-3 grid grid-cols-[40px_1fr_auto] items-center gap-4 rounded-lg px-3 py-1 lg:max-xl:gap-3 ${compact ? "min-h-14" : "min-h-[69px]"} ${active ? "bg-ground" : ""}`}>
+        className={`partner grid grid-cols-[40px_1fr_auto] items-center gap-4 rounded-lg px-3 py-1 lg:max-xl:gap-3 ${
+          compact ? "min-h-14" : "min-h-16 bg-linear-to-r from-critical/12 to-critical/3"
+        } ${active ? "ring-2 ring-inset ring-demand-5" : ""}`}>
         <span data-dimmed={highlighted !== null && !active} className={`partner justify-self-center ${active ? "scale-110" : ""}`}>
           <ChargerRing states={chargers.map((c) => c.state)} size={compact ? 32 : 40} />
         </span>

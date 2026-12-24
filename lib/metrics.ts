@@ -30,6 +30,16 @@ export interface AreaCapacity {
 export const thisWeek = (ds: Dataset): Interval => ({ start: ds.now - WEEK_MS, end: ds.now });
 export const lastWeek = (ds: Dataset): Interval => ({ start: ds.now - 2 * WEEK_MS, end: ds.now - WEEK_MS });
 
+/**
+ * What the revenue chart compares: the chosen days with as many days just before them, or this week with last
+ * week when no dates are chosen. `previous` is null when the data does not reach back that far.
+ */
+export function comparedPeriods(ds: Dataset, range: Interval): { current: Interval; previous: Interval | null } {
+  if (range.start === ds.window.start && range.end === ds.window.end) return { current: thisWeek(ds), previous: lastWeek(ds) };
+  const previous = { start: range.start - (range.end - range.start), end: range.start };
+  return { current: range, previous: previous.start >= ds.window.start ? previous : null };
+}
+
 /** Relative change, or null when there is nothing to compare with. */
 export const change = (current: number, previous: number): number | null =>
   previous === 0 ? null : (current - previous) / previous;

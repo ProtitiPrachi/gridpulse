@@ -28,13 +28,13 @@ export function StationCard({ name, detail, href, takeFocus, onClose }: StationC
   }, []);
 
   return (
-    <section aria-label={name} className="card-rise relative w-72 rounded-lg bg-surface p-4 shadow-lg max-lg:w-full">
+    <section aria-label={name} className="card-rise glass relative w-72 rounded-panel p-4 shadow-lg max-lg:w-full">
       <h3 className="pr-8 text-sm font-semibold">{name}</h3>
       <button type="button" aria-label="Close" onClick={onClose}
-        className="absolute top-2 right-2 grid size-8 place-items-center rounded-md text-muted hover:bg-ground hover:text-ink max-lg:top-0 max-lg:right-0 tap:size-11">
+        className="absolute top-2 right-2 grid size-8 place-items-center rounded-md text-ink hover:bg-surface max-lg:top-0 max-lg:right-0 tap:size-11">
         <X size={16} aria-hidden="true" />
       </button>
-      <p className="mt-1 text-sm text-muted">{detail}</p>
+      <p className="mt-1 text-sm text-ink">{detail}</p>
       <Link ref={link} href={href}
         className="mt-3 flex h-9 items-center justify-center rounded-lg bg-demand-5 text-sm font-medium text-surface hover:bg-demand-4 tap:h-11">
         Open station

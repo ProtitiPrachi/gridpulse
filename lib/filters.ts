@@ -41,7 +41,7 @@ export function resolveFilters(
   };
 }
 
-/** The heatmap slot in the URL, or null when it does not exist or its weekday is not in the range. */
+/** The hours in the URL, or null when they do not exist or their weekday is not in the range. */
 export function resolveSlot(weekday: number | null, block: number | null, range: Interval): Slot | null {
   if (block === null || !Number.isInteger(block) || block < 0 || block >= BLOCKS_PER_DAY) return null;
   if (weekday === null) return { weekday, block };

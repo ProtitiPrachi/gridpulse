@@ -1,5 +1,6 @@
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { backClass } from "@/components/ui/control-styles";
 import { overviewLink, type Place } from "@/lib/station";
 import type { StationHealth } from "@/lib/status";
 import { StatusMark } from "./status-mark";
@@ -15,9 +16,9 @@ export function StationHeader({ place, href }: StationHeaderProps) {
   const { id, name, area } = health.station;
   return (
     <div>
-      <nav aria-label="Stations" className="flex min-h-12 items-center justify-between gap-4 pt-1">
+      <nav aria-label="Stations" className="flex items-center justify-between gap-4 pt-4">
         <Link href={overviewLink(href("/"), id)}
-          className="flex h-11 items-center gap-2 rounded-sm font-medium text-demand-5 hover:text-ink">
+          className={backClass}>
           <ArrowLeft size={16} aria-hidden="true" />
           Back to overview
         </Link>

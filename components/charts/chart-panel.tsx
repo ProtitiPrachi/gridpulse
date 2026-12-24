@@ -6,10 +6,10 @@ interface ChartPanelProps {
   children: ReactNode;
 }
 
-/** One column of the charts panel. */
+/** One chart in its own card. */
 export function ChartPanel({ title, children }: ChartPanelProps) {
   return (
-    <section className="flex min-w-0 flex-col px-6 pb-4 pt-5 lg:max-xl:px-4">
+    <section className="rise flex min-w-0 flex-col rounded-panel border border-line bg-surface px-6 pb-5 pt-5 shadow-panel lg:max-xl:px-4">
       <h2 className="flex items-center gap-2 text-lg font-semibold">{title}</h2>
       {children}
     </section>

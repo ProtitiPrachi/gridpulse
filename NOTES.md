@@ -6,7 +6,7 @@
 
 **How is this week against last week?** Revenue is the only large number (৳4.88M, up 3.4%). Two lines show that Thursday and Friday made most of the difference. The axis starts at ৳600k, not zero, and both ends are labelled.
 
-**Where and when is demand highest, and what is unused?** A weekday by two-hour grid shows the peak, 18:00 to 20:00 every day. Pressing a cell shows those hours on the map. Dots compare all eight areas by share of charger time unused, because total hours mostly follow how many chargers an area has. Bars from zero looked identical; dots show position, so the labelled scale can start at 80%.
+**Where and when is demand highest, and what is unused?** Bars for an average day show the peak, 18:00 to 20:00, and it is the same on every weekday. Pressing a bar shows those hours on the map. Dots compare all eight areas by share of charger time unused, because total hours mostly follow how many chargers an area has. Bars from zero looked identical; dots show position, so the labelled scale can start at 80%.
 
 ## Two decisions
 
@@ -25,7 +25,7 @@
 | Fault fixed after the export ends | 2 | Treated as still open |
 | Sessions overlapping on one charger | 3,239 | Kept, but shared time counts once: utilization this week is 16.3%, not 18.8% |
 
-"Now" is the end of the export, 20 December 00:00. Health is always now and the week is always the last 14 days; the date filter changes demand, fault history and sessions.
+"Now" is the end of the export, 20 December 00:00. Health is always now. The date filter changes everything else: revenue then compares the chosen days with as many days before them.
 
 ## How I used AI
 

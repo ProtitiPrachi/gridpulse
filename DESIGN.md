@@ -16,14 +16,14 @@ Page padding 24, content 1392, three equal columns of 464. The map takes two, th
 |---|---|---|
 | 0 | 56 | Header, `bg-surface`, bottom `border-line` |
 | 56 | 72 | Headline, on the ground, no panel, vertically centred |
-| 128 | 464 | Hero panel: map 928 wide, then the list 464 wide |
+| 128 | 464 | Two cards 20 apart: the map, then the list |
 | 592 | 16 | Gap |
-| 608 | 276 (at least) | Charts panel: three columns of 464 |
+| 608 | 300 (at least) | Three chart cards, 20 apart |
 | 888 | 12 | Bottom padding |
 
 **Two panels, not five cards.**
 - Hero: `rounded-panel border border-line bg-surface shadow-panel overflow-hidden`. The map runs to the panel's edges. One vertical line separates the list.
-- Charts: same radius and border, **no shadow**, `divide-x divide-line`. It is quieter than the hero on purpose.
+- Charts: one card each, same radius, border and shadow as the hero.
 - List padding: 24 sides, 20 top, 12 bottom. Chart padding: 24 sides, 20 top, 16 bottom.
 - `shadow-lg` is only for things that float: menus, the map switch, the station card.
 
@@ -33,7 +33,7 @@ Page padding 24, content 1392, three equal columns of 464. The map takes two, th
 |---|---|
 | 1280 | The same, columns of about 410. Heights do not change. |
 | 1024 | Hero `grid-cols-[1fr_376px]`. Charts stay in three columns, chart padding 16. |
-| below 1024 | One column: headline, map (440 high), list, then Week, When, Where, each full width with `divide-y`. |
+| below 1024 | One column: headline, map (440 high), list, then Week, When, Where, each a full width card. |
 
 At 768 the headline wraps to two lines and its row grows. Header controls are 44 high. No region ever scrolls sideways.
 
@@ -85,7 +85,7 @@ If every charger is down, the centre also gets a red cross (arms 11% of size, st
 
 **Station card.** Bottom right, 288 wide, 16 in, `rounded-lg bg-surface p-4 shadow-lg card-rise`. Name (`text-sm font-semibold`), `health.reason` (`text-sm text-muted`), full-width "Open station" button (36 high, 44 on touch, `bg-demand-5 text-surface`), close button top right. In Demand mode the reason is replaced by "412 sessions, 23% of charger time in use". Escape closes it and returns focus to the ring. Below 1024 it spans the map's width.
 
-**Demand mode.** Circles instead of rings. **Area** = sessions: `r = max(4, 20 * sqrt(sessions / max))`. **Fill** = utilization, the same six steps as the heatmap. Every circle has a 1px `stroke-demand-4` and a 2px white plate, so the palest is still visible on land. The overlap rule and leader lines are the same as for rings; there are no halos.
+**Demand mode.** Circles instead of rings. **Area** = sessions: `r = max(4, 20 * sqrt(sessions / max))`. **Fill** = utilization, six equal steps. Every circle has a 1px `stroke-demand-4` and a 2px white plate, so the palest is still visible on land. The overlap rule and leader lines are the same as for rings; there are no halos.
 
 Legend, only in this mode, under the switch, same surface as the switch: one outline circle at true size, labelled "Largest: N sessions", the six-step ramp labelled "0%" and "30% in use", then the hours in force ("All hours", or "Sunday, 18:00 to 20:00" with a "Clear" button).
 
@@ -93,7 +93,7 @@ Legend, only in this mode, under the switch, same surface as the switch: one out
 
 ## 5. Needs attention
 
-Heading row 24, then five rows of 70, then the expander, inside 464.
+Heading band 52 in `critical` with white text (plain when nothing is urgent), then five tinted rows of 64, then the expander, inside 464.
 
 Row, one link to the station page: `grid grid-cols-[40px_1fr_auto] gap-4 items-center`, `border-t` between rows only.
 1. Ring, 40.
@@ -110,7 +110,7 @@ Shared: title `text-lg font-semibold` that states the finding, then at most one 
 
 **Week.** Title, then revenue in `text-4xl font-semibold`, the only big number on the page. Set the taka sign in `text-2xl font-normal`: Plex has no such glyph and the fallback looks wrong at 40. Below, a 112 high chart, two lines on Sunday to Saturday positions: this week `stroke-ink` 2.5 solid, last week `stroke-muted` 1.5 dashed, each named at its right end (keep the names 16 apart). Y runs from the data's low to high rounded outwards to a round step, with both ends labelled on the left, because from zero the two lines are one flat stroke. Tooltip: both days, revenue, sessions, energy. No red for a fall.
 
-**When.** 7 rows by 12 columns, `gap-0.5`, cells 20 high, `rounded-sm`. Weekdays left, 00:00, 06:00, 12:00, 18:00 below. Six equal steps from 0 to the largest cell rounded up to the next 5%; the ramp beside the measure shows both ends. Cells are buttons in one roving tab stop, arrow keys move. Pressing a cell sets the hours for Demand mode and switches the map to it; pressing it again clears. Selected: 2px `ink` outline, offset 1. A weekday missing from the range (`days: 0`) is an empty cell with a `line` border. Touch: cells 44 high.
+**When.** Twelve bars, one per two hours, from zero, 128 high, `demand-2`; the busiest is `demand-5` and carries its share. They grow from the axis one after another (600ms, 45ms apart). Above them a row of buttons, All and Sun to Sat, changes the day; a weekday missing from the range is disabled. Pressing a bar sets the hours for Demand mode and switches the map to it; pressing it again clears. Selected: 2px `ink` outline, offset 1.
 
 **Where.** All areas from `areaCapacity`, least used first; with one area selected, its stations. One 20 high row each, a link: name left, a 10 dot in `demand-4` on a hairline, share of charger time unused, bold, and unused charger hours a day, muted (left out from 1024 to 1279, where the panel is narrow). Dots, not bars, because the shares are close: the scale runs between two round values from the data (80% to 90% by default), both printed. Every station counts; with a filter on, a line under the chart names one that has stopped selling.
 
@@ -118,7 +118,7 @@ Shared: title `text-lg font-semibold` that states the finding, then at most one 
 
 Left to right: mark and name (link home; the mark alone below 1024), 24 gap, Area select, Date range, then right aligned "12 records set aside" and "As of 20 Dec, 00:00", `text-sm text-muted`. The records link opens a popover listing every kind of odd record, its count and what was done. **N counts only records left out of the totals**; corrected and marked ones are inside the popover, since they are still counted. When any filter is on, "Clear filters" appears after the date control.
 
-The date range does not touch health or the week. That is said by the words "now", "this week" and "last week", and by the dates in the caption of the two charts it does change (only when the range is not the default).
+The date range does not touch health, which is always now. It changes all three charts. Revenue compares the chosen days with as many days before them, and names both periods; with no dates chosen it compares this week with last week.
 
 ## 8. Station page
 
@@ -232,7 +232,7 @@ Not allowed for text: healthy (3.6), warning-fill (2.2), demand-3 with either in
 
 ## 14. Self-critique
 
-1. **The bottom row was three equal charts under a map,** which any company could have. Changed: one quiet panel instead of three cards, titles that state the finding, no summary tiles, and pressing a heatmap cell repaints the city with that hour, so the row works the map.
+1. **The bottom row was three equal charts under a map,** which any company could have. Changed: titles that state the finding, no summary tiles, and pressing an hour bar repaints the city with that hour, so the row works the map.
 2. **The list was a generic alert feed** with status badges. Changed: no badges. Each row starts with that station's own ring, so you see one break in four or a dead station before reading, and it is the same shape you then find on the map.
 
 Still ordinary: the header. That is deliberate; nobody should have to learn a filter.

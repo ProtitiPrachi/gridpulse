@@ -28,12 +28,13 @@ export function SessionsPanel({ station }: { station: Station }) {
     setSort((now) => ({ key, descending: now.key === key ? !now.descending : true }));
 
   return (
-    <section aria-labelledby="sessions-title" className="rounded-panel border border-line bg-surface p-6">
+    <section aria-labelledby="sessions-title" className="rounded-panel border border-line bg-surface p-6 shadow-panel">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 pb-3">
         <h2 id="sessions-title" className="text-lg font-semibold">Recent sessions</h2>
         {sessions.length > 0 && (
           <p className="text-muted">
-            {plural(sessions.length, "session")}, {formatTakaExact(revenue)}, {formatRange(range)}
+            <strong className="text-lg font-semibold text-ink">{formatTakaExact(revenue)}</strong>{" "}
+            from {plural(sessions.length, "session")}, {formatRange(range)}
           </p>
         )}
       </div>

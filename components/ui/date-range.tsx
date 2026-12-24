@@ -4,7 +4,7 @@ import { Calendar, ChevronDown } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useState } from "react";
 import { parseDay, presetRange, toDay } from "@/lib/filters";
-import { formatRange } from "@/lib/format";
+import { formatRange, plural } from "@/lib/format";
 import { DAY } from "@/lib/time";
 import type { Dataset, Interval } from "@/lib/types";
 import { controlClass, menuClass, optionClass } from "./control-styles";
@@ -43,40 +43,39 @@ export function DateRange({ ds, value, onChange }: DateRangeProps) {
               </button>
             );
           })}
-          <CustomRange ds={ds} value={value} onApply={choose} />
+          <CustomRange ds={ds} value={value} onApply={onChange} />
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
   );
 }
 
+/** Both ends apply as soon as they are valid. Moving one past the other brings the other along. */
 function CustomRange({ ds, value, onApply }: { ds: Dataset; value: Interval; onApply: (range: Interval) => void }) {
-  const [from, setFrom] = useState(toDay(value.start));
-  const [to, setTo] = useState(toDay(value.end - DAY));
-  const range = { start: parseDay(from), end: parseDay(to) + DAY };
-  const problem = Number.isNaN(range.start) || Number.isNaN(range.end) ? "Choose both dates."
-    : range.start >= range.end ? "The first day must come before the last."
-    : range.start < ds.window.start || range.end > ds.window.end ? `The data covers ${formatRange(ds.window)}.`
-    : null;
+  const [days, setDays] = useState({ from: toDay(value.start), to: toDay(value.end - DAY) });
   const limits = { min: toDay(ds.window.start), max: toDay(ds.window.end - DAY) };
+  const inData = (day: string) => day >= limits.min && day <= limits.max;
+  const valid = inData(days.from) && inData(days.to);
+
+  const change = (end: "from" | "to", day: string) => {
+    const next = { ...days, [end]: day };
+    if (inData(day) && next.from > next.to) next.from = next.to = day;
+    setDays(next);
+    if (inData(next.from) && inData(next.to)) onApply({ start: parseDay(next.from), end: parseDay(next.to) + DAY });
+  };
+
   const field = "h-10 w-full rounded-md border border-line bg-surface px-2 text-sm text-ink tap:h-11";
   return (
-    <form className="mt-1 grid grid-cols-2 gap-2 border-t border-line p-3"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (!problem) onApply(range);
-      }}>
+    <div className="mt-1 grid grid-cols-2 gap-2 border-t border-line p-3">
       <label className="grid gap-1 text-muted">From
-        <input type="date" {...limits} value={from} onChange={(e) => setFrom(e.target.value)} className={field} />
+        <input type="date" {...limits} value={days.from} onChange={(e) => change("from", e.target.value)} className={field} />
       </label>
       <label className="grid gap-1 text-muted">To
-        <input type="date" {...limits} value={to} onChange={(e) => setTo(e.target.value)} className={field} />
+        <input type="date" {...limits} value={days.to} onChange={(e) => change("to", e.target.value)} className={field} />
       </label>
-      {problem && <p role="alert" className="col-span-2 text-ink">{problem}</p>}
-      <button type="submit" disabled={problem !== null}
-        className="col-span-2 h-10 rounded-md bg-ink font-medium text-surface disabled:opacity-40 tap:h-11">
-        Show these days
-      </button>
-    </form>
+      <p role="status" className="col-span-2 text-muted">
+        {valid ? `Showing ${plural((value.end - value.start) / DAY, "day")}` : `The data covers ${formatRange(ds.window)}.`}
+      </p>
+    </div>
   );
 }

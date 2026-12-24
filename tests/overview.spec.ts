@@ -33,6 +33,18 @@ test("Back undoes a filter", async ({ page }) => {
   await expect(page.getByRole("combobox", { name: "Area" })).toContainText("All areas");
 });
 
+test("new dates change the revenue at once, and an area has a way back", async ({ page }) => {
+  await page.goto("/?area=Mohakhali");
+  await page.getByRole("button", { name: /Date range/ }).click();
+  await page.getByLabel("From").fill("2026-12-01");
+  await page.getByLabel("To", { exact: true }).fill("2026-12-05");
+  await expect(page).toHaveURL(/from=2026-12-01&to=2026-12-05/);
+  await expect(page.getByRole("heading", { name: /the 5 days before/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "All areas" }).click();
+  await expect(page).toHaveURL(/\/\?from=2026-12-01&to=2026-12-05$/);
+});
+
 test("loading, empty and error states explain themselves", async ({ page }) => {
   await page.goto("/?demo=loading");
   await expect(page.getByRole("status")).toBeVisible();

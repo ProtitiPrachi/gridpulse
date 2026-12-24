@@ -17,7 +17,7 @@ const params = {
   view: parseAsStringLiteral(["health", "demand"] as const).withDefault("health"),
   /** Station whose card is open on the map. In the URL so Back returns to the same place. */
   station: parseAsString,
-  /** Heatmap slot that sizes the demand map. */
+  /** Hours that size the demand map. */
   weekday: parseAsInteger,
   block: parseAsInteger,
 };

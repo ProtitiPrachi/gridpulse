@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cleanExport } from "@/lib/clean";
-import { heatmap, peak, stationDemand } from "@/lib/demand";
-import { areaCapacity, change, daily, lastWeek, thisWeek, totals } from "@/lib/metrics";
+import { dayShape, heatmap, peak, stationDemand } from "@/lib/demand";
+import { areaCapacity, change, comparedPeriods, daily, lastWeek, thisWeek, totals } from "@/lib/metrics";
 import { faultsIn, utilization } from "@/lib/usage";
 import { parseDay, resolveSlot } from "@/lib/filters";
 import { DAY, parseLocal } from "@/lib/time";
@@ -77,8 +77,26 @@ describe("utilization and heatmap", () => {
     expect(cells.filter((c) => c.days > 0).map((c) => c.weekday)).toEqual(new Array(12).fill(6));
   });
   it("finds the evening peak on every day of the week", () => {
-    expect(peak(heatmap(ds.stations, ds.window))).toEqual({ weekday: null, block: 9 });
-    expect(peak(heatmap([], ds.window))).toBeNull();
+    const cells = heatmap(ds.stations, ds.window);
+    for (const weekday of [null, 0, 1, 2, 3, 4, 5, 6]) expect(peak(dayShape(cells, weekday))).toBe(9);
+    expect(peak(dayShape(heatmap([], ds.window), null))).toBeNull();
+  });
+
+  it("averages the hours of a day to the utilization of the whole range", () => {
+    const hours = dayShape(heatmap(ds.stations, ds.window), null);
+    expect(mean(hours.map((h) => h.utilization))).toBeCloseTo(totals(ds, ds.stations, ds.window).utilization, 10);
+  });
+});
+
+describe("comparedPeriods", () => {
+  it("is this week and last week until dates are chosen", () => {
+    expect(comparedPeriods(ds, ds.window)).toEqual({ current: thisWeek(ds), previous: lastWeek(ds) });
+  });
+
+  it("follows chosen dates, and has nothing to compare when the data does not reach back", () => {
+    const five = { start: at("2026-12-01"), end: at("2026-12-06") };
+    expect(comparedPeriods(ds, five)).toEqual({ current: five, previous: { start: at("2026-11-26"), end: five.start } });
+    expect(comparedPeriods(ds, { start: at("2026-11-20"), end: at("2026-11-25") }).previous).toBeNull();
   });
 });
 

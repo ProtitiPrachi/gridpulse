@@ -62,17 +62,25 @@ export function heatmap(stations: Station[], range: Interval): HeatCell[] {
   })));
 }
 
-/** The busiest slot. When one block leads on most days, the weekday is null: the hour matters, not the day. */
-export function peak(cells: HeatCell[]): Slot | null {
-  const used = cells.filter((c) => c.utilization > 0);
-  if (used.length === 0) return null;
-  const busiest = (group: HeatCell[]) => group.reduce((a, b) => (b.utilization > a.utilization ? b : a));
+export interface HourDemand {
+  block: number;
+  utilization: number;
+}
 
-  const leaders = [...Map.groupBy(used, (c) => c.weekday).values()].map((day) => busiest(day).block);
-  const block = leaders.find((b) => leaders.filter((other) => other === b).length > leaders.length / 2);
-  if (block !== undefined && leaders.length > 1) return { weekday: null, block };
-  const top = busiest(used);
-  return { weekday: top.weekday, block: top.block };
+/** The 12 blocks of one weekday or, with null, of an average day in the range. */
+export function dayShape(cells: HeatCell[], weekday: number | null): HourDemand[] {
+  return Array.from({ length: BLOCKS_PER_DAY }, (_, block) => {
+    const same = cells.filter((c) => c.block === block && (weekday === null || c.weekday === weekday));
+    const days = same.reduce((sum, c) => sum + c.days, 0);
+    const weighted = same.reduce((sum, c) => sum + c.utilization * c.days, 0);
+    return { block, utilization: days === 0 ? 0 : weighted / days };
+  });
+}
+
+/** The busiest block of a day, or null when nothing was sold. */
+export function peak(hours: HourDemand[]): number | null {
+  const top = hours.reduce((a, b) => (b.utilization > a.utilization ? b : a));
+  return top.utilization === 0 ? null : top.block;
 }
 
 /** Demand per station, for one slot of the week or, with null, for the whole range. */

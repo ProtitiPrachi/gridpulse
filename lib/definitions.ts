@@ -22,7 +22,7 @@ export const SILENT_MIN_HISTORY_MS = 7 * DAY;
 /** Usual daily revenue is averaged over two weeks, so each weekday counts twice. */
 export const BASELINE_MS = 14 * DAY;
 
-/** Heatmap blocks are two hours: fine enough to show the evening peak, coarse enough to read. */
+/** Demand is counted in two-hour blocks: fine enough to show the evening peak, coarse enough to read. */
 export const BLOCK_MS = 2 * HOUR;
 export const BLOCKS_PER_DAY = 12;
 
