@@ -1,0 +1,63 @@
+"use client";
+
+import { useState } from "react";
+import { ChargerRing } from "@/components/ui/charger-ring";
+import { formatDateTime } from "@/lib/format";
+import type { ChargerState, StationHealth } from "@/lib/status";
+
+const STATE_WORDS: Record<ChargerState, string> = {
+  down: "Silent",
+  critical: "Critical fault, unassigned",
+  warning: "Fault, can wait",
+  ok: "Working",
+};
+const STATE_CLASS: Record<ChargerState, string> = {
+  down: "font-semibold text-critical",
+  critical: "font-semibold text-critical",
+  warning: "font-semibold text-warning",
+  ok: "text-ink",
+};
+
+/** The station's ring, large, beside one row per charger. Pointing at a segment or a row marks both. */
+export function ChargersPanel({ health }: { health: StationHealth }) {
+  const [marked, setMarked] = useState<number | null>(null);
+  const states = health.chargers.map((c) => c.state);
+  // A charger with a fault that still sells counts here. Only a silent one does not.
+  const selling = states.filter((state) => state !== "down").length;
+
+  return (
+    <section aria-labelledby="chargers-title"
+      className="grid items-center gap-6 rounded-panel border border-line bg-surface p-6 shadow-panel lg:min-h-80 lg:grid-cols-3">
+      <div className="relative mx-auto">
+        <ChargerRing states={states} size={224} cross={false} highlighted={marked} onHighlight={setMarked} />
+        <p className="pointer-events-none absolute inset-0 grid place-content-center text-center">
+          <span className="text-4xl font-semibold">{selling}</span>{" "}
+          <span className="text-sm text-muted">of {states.length} selling</span>
+        </p>
+      </div>
+
+      <div className="lg:col-span-2">
+        <div className="flex items-baseline justify-between pb-2">
+          <h2 id="chargers-title" className="text-lg font-semibold">Chargers <span className="font-normal text-muted">now</span></h2>
+          <span aria-hidden="true" className="text-xs text-muted">Last session</span>
+        </div>
+        <ul className="divide-y divide-line border-t border-line">
+          {health.chargers.map(({ charger, state, lastSessionAt }, index) => (
+            <li key={charger.id}
+              onPointerEnter={() => setMarked(index)} onPointerLeave={() => setMarked(null)}
+              className={`grid min-h-12 grid-cols-[24px_2rem_6rem_1fr_auto] items-center gap-x-4 max-lg:min-h-14 ${marked === index ? "bg-ground" : ""}`}>
+              <ChargerRing states={states} size={24} cross={false} highlighted={index} />
+              <span className="font-semibold">{charger.label}</span>
+              <span className="text-muted">{charger.type}</span>
+              <span className={STATE_CLASS[state]}>{STATE_WORDS[state]}</span>
+              <span className="text-right">
+                <span className="sr-only">Last session </span>
+                {lastSessionAt === null ? "None in this data" : formatDateTime(lastSessionAt)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
