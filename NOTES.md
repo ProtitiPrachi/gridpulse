@@ -29,4 +29,4 @@
 
 ## How I used AI
 
-I used Claude Code. After rejecting its first designs, I gave it a written brief with the users, layout, colours and rules. It wrote the code, tests, data audit and first draft of these notes, with separate agents building and reviewing. The reviews found real mistakes, such as filters lost between pages and a misleading chart title, which were fixed. A unit test recalculates this week's revenue straight from the raw file.
+I used three AI tools: Gemini, Muse and Claude Code. After rejecting the first designs from Claude Code, I gave it a written brief with the users, layout, colours and rules. Claude Code wrote the code, tests, data audit and first draft of these notes, with separate agents building and reviewing. The reviews found real mistakes, such as filters lost between pages and a misleading chart title, which were fixed. A unit test recalculates this week's revenue straight from the raw file.
