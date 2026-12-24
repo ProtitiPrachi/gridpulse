@@ -64,7 +64,7 @@
 
   /* Shape says what a thing is. */
   --radius-*: initial;
-  --radius-sm: 4px; /* heat cells, bars */
+  --radius-sm: 4px; /* heat cells, tags */
   --radius-md: 6px; /* items inside a menu or switch */
   --radius-lg: 8px; /* controls, menus, the station card */
   --radius-panel: 16px; /* the main panels */
@@ -150,7 +150,7 @@
   animation: rise-text 400ms var(--ease-settle) var(--delay, 0ms) backwards;
 }
 
-/* Reveals a chart's lines or bars from left to right. */
+/* Reveals a chart's lines, cells or dots from left to right. */
 .intro .draw {
   animation: draw 500ms var(--ease-settle) var(--delay, 0ms) backwards;
 }
@@ -187,9 +187,10 @@
   opacity: 0.35;
 }
 
-/* Bars, demand circles and heat cells moving from an old value to a new one. */
+/* Dots, demand circles and heat cells moving from an old value to a new one. */
 .morph {
   transition:
+    left 250ms ease-out,
     width 250ms ease-out,
     height 250ms ease-out,
     fill 250ms ease-out,

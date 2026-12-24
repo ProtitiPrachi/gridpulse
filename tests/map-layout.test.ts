@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { RING_LOOK } from "@/components/map/mark-look";
 import { cameraOn, fitCamera, placeLabels, project, spreadRings, type Ring } from "@/lib/map-layout";
 import { rankStations } from "@/lib/status";
 import { ds } from "./fixture";
 
 const size = { width: 928, height: 464 };
-const camera = fitCamera(ds.stations, size, 44, 14);
-const LOOK = { critical: { r: 18, weight: 4 }, warning: { r: 11, weight: 2 }, healthy: { r: 8, weight: 1 } };
+const camera = fitCamera(ds.stations, size, 44, 13.5);
 const ranked = rankStations(ds, ds.stations);
 const rings: Ring[] = ranked.map(({ station, status }) => ({
-  id: station.id, area: station.area, ...project(station, camera, size), ...LOOK[status],
+  id: station.id, area: station.area, ...project(station, camera, size), r: RING_LOOK[status].size / 2, weight: RING_LOOK[status].weight,
 }));
 const placed = spreadRings(rings);
 const ring = (id: string, x: number, y: number, weight = 1): Ring => ({ id, area: "A", x, y, r: 8, weight });

@@ -2,13 +2,12 @@
 
 import { useMemo } from "react";
 import { EmptyNote } from "@/components/states/empty-note";
-import { formatPercent } from "@/lib/format";
-import { heatmap, peak } from "@/lib/metrics";
+import { heatmap, peak } from "@/lib/demand";
 import { emptyMessage, rangeNote, scaleTop, whenTitle } from "@/lib/overview";
 import { useDashboard, useHasSessions } from "@/lib/use-dashboard";
 import { ChartCaption, ChartPanel } from "./chart-panel";
 import { Heatmap } from "./heatmap";
-import { LEVEL_CLASS } from "@/components/ui/level-class";
+import { DemandRamp } from "@/components/ui/demand-ramp";
 
 /** When charging demand is highest, by weekday and two-hour block. */
 export function WhenChart() {
@@ -26,18 +25,9 @@ export function WhenChart() {
   }
 
   const top = scaleTop(cells);
-  const ramp = (
-    <span className="flex items-center gap-1">
-      0%
-      <span className="flex overflow-hidden rounded-sm" aria-hidden="true">
-        {LEVEL_CLASS.map((level) => <span key={level} className={`h-2 w-4 ${level}`} />)}
-      </span>
-      {formatPercent(top)}
-    </span>
-  );
   return (
     <ChartPanel title={whenTitle(busiest)}>
-      <ChartCaption chartKey={ramp}>
+      <ChartCaption chartKey={<DemandRamp top={top} />}>
         Time in use{rangeNote(filters.range, ds.window)}
       </ChartCaption>
       <Heatmap cells={cells} top={top} start={busiest} />

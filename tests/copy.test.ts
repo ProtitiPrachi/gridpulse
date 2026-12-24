@@ -11,13 +11,13 @@ import { ds, inArea } from "./fixture";
 describe("headline", () => {
   const ranked = rankStations(ds, ds.stations);
   it("many", () => expect(headline(ranked, null)).toEqual({
-    lead: "Five stations need a technician today.", detail: "Start with Dhanmondi Plaza 18.",
+    lead: "Five of 40 stations need a technician today.", detail: "Start with Dhanmondi Plaza 18.",
   }));
   it("one", () => expect(headline(ranked.slice(0, 1), null)).toEqual({
     lead: "One station needs a technician today.", detail: "Go to Dhanmondi Plaza 18.",
   }));
   it("one area", () => expect(headline(rankStations(ds, inArea("Banani")), "Banani")).toEqual({
-    lead: "One station in Banani needs a technician today.", detail: "Go to Banani Plaza 33.",
+    lead: "One of 5 stations in Banani needs a technician today.", detail: "Go to Banani Plaza 33.",
   }));
   it("zero, with and without lesser problems", () => {
     expect(headline(rankStations(ds, inArea("Gulshan")), "Gulshan")).toEqual({

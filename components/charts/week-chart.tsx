@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { EmptyNote } from "@/components/states/empty-note";
 import { formatRange, formatTaka } from "@/lib/format";
 import { change, daily, lastWeek, thisWeek, totals } from "@/lib/metrics";
-import { rangeNote, weekRows, weekTitle } from "@/lib/overview";
+import { weekRows, weekTitle } from "@/lib/overview";
 import { useDashboard } from "@/lib/use-dashboard";
 import { ChartPanel } from "./chart-panel";
 import { WeekLines } from "./week-lines";
@@ -37,11 +37,9 @@ export function WeekChart() {
     <ChartPanel title={<>{text}{Arrow && <Arrow size={18} aria-hidden="true" />}</>}>
       <p className="mt-1 text-4xl font-semibold">
         {/* Plex has no taka sign, and the fallback looks too heavy at this size. */}
-        <span className="mr-0.5 text-2xl font-normal text-muted">{sign}</span>{amount}
+        <span className="mr-0.5 text-2xl font-normal">{sign}</span>{amount}
         {/* This chart does not follow the date filter, so it says which week it shows. */}
-        {rangeNote(filters.range, ds.window) !== "" && (
-          <span className="ml-2 text-xs font-normal tracking-normal text-muted">{formatRange(thisWeek(ds))}</span>
-        )}
+        <span className="ml-2 text-xs font-normal tracking-normal text-muted">{formatRange(thisWeek(ds))}</span>
       </p>
       <WeekLines rows={rows} />
     </ChartPanel>

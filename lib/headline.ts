@@ -1,7 +1,7 @@
-import { capitalize, numberWord } from "./format";
+import { capitalize, numberWord, plural } from "./format";
 import type { StationHealth } from "./status";
 
-/** The sentence at the top of the page: how many stations need someone today, and where to start. */
+/** The sentence at the top of the page: how many of the stations need someone today, and where to start. */
 export function headline(ranked: StationHealth[], scope: string | null): { lead: string; detail: string } {
   const urgent = ranked.filter((h) => h.status === "critical");
   const place = scope ? ` in ${scope}` : "";
@@ -16,9 +16,10 @@ export function headline(ranked: StationHealth[], scope: string | null): { lead:
     };
   }
 
-  const count = capitalize(numberWord(urgent.length));
+  const total = ranked.length === 1 ? "station" : `of ${plural(ranked.length, "station")}`;
+  const count = `${capitalize(numberWord(urgent.length))} ${total}${place}`;
   const [first] = urgent;
   return urgent.length === 1
-    ? { lead: `${count} station${place} needs a technician today.`, detail: `Go to ${first.station.name}.` }
-    : { lead: `${count} stations${place} need a technician today.`, detail: `Start with ${first.station.name}.` };
+    ? { lead: `${count} needs a technician today.`, detail: `Go to ${first.station.name}.` }
+    : { lead: `${count} need a technician today.`, detail: `Start with ${first.station.name}.` };
 }

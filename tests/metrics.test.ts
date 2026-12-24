@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { cleanExport } from "@/lib/clean";
-import {
-  areaCapacity, change, daily, faultsIn, heatmap, lastWeek, peak, stationDemand, thisWeek, totals, utilization,
-} from "@/lib/metrics";
+import { heatmap, peak, stationDemand } from "@/lib/demand";
+import { areaCapacity, change, daily, lastWeek, thisWeek, totals } from "@/lib/metrics";
+import { faultsIn, utilization } from "@/lib/usage";
 import { parseDay, resolveSlot } from "@/lib/filters";
 import { DAY, parseLocal } from "@/lib/time";
 import { ds, inArea, raw } from "./fixture";

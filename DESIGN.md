@@ -49,7 +49,7 @@ One SVG component: `<ChargerRing states={ChargerState[]} size={number} />`. It d
 | Map, warning | 22 | 2.5 | |
 | Map, critical | 36 | 2.5 | Halo behind |
 | List and card | 40 | 2.5 | |
-| Station page | 224 | 6 | Centre text, segments are focusable |
+| Station page | 224 | 6 | Centre text; pointing at a segment marks its row |
 
 **Four states.** Each differs in thickness and form, so the ring works in greyscale. Radii are shares of the outer radius.
 
@@ -87,7 +87,7 @@ If every charger is down, the centre also gets a red cross (arms 11% of size, st
 
 **Demand mode.** Circles instead of rings. **Area** = sessions: `r = max(4, 20 * sqrt(sessions / max))`. **Fill** = utilization, the same six steps as the heatmap. Every circle has a 1px `stroke-demand-4` and a 2px white plate, so the palest is still visible on land. The overlap rule and leader lines are the same as for rings; there are no halos.
 
-Legend, only in this mode, under the switch, same surface as the switch: two outline circles, the large one at true size and labelled with its sessions, the six-step ramp labelled "0%" and "30% in use", then the hours in force ("All hours", or "Sunday, 18:00 to 20:00" with a "Clear" button).
+Legend, only in this mode, under the switch, same surface as the switch: one outline circle at true size, labelled "Largest: N sessions", the six-step ramp labelled "0%" and "30% in use", then the hours in force ("All hours", or "Sunday, 18:00 to 20:00" with a "Clear" button).
 
 **Paint and classes.** Tailwind only builds class names it can read in the source, so map steps to classes with a literal array (`["fill-demand-0", ...]`), never a template string.
 
@@ -98,7 +98,7 @@ Heading row 24, then five rows of 70, then the expander, inside 464.
 Row, one link to the station page: `grid grid-cols-[40px_1fr_auto] gap-4 items-center`, `border-t` between rows only.
 1. Ring, 40.
 2. Name `text-sm font-semibold`, below it `shortReason` in `text-sm text-muted`. One line each, never truncated: the reason may wrap at 1024.
-3. Age, `text-sm text-muted`, right aligned: "3 days".
+3. The usual sales of the affected chargers, `text-ink`, then the age, `text-muted`, both `text-sm` and right aligned: "৳14.1k/day", "for 3 days".
 
 Hover or focus: `bg-ground rounded-lg`, bleeding 12 past the text on each side; its ring on the map grows. The list shows today's stations only. If there are more than five critical ones, all of them show and the list scrolls inside its column: a problem is never cut off to look tidy.
 
@@ -108,11 +108,11 @@ Hover or focus: `bg-ground rounded-lg`, bleeding 12 past the text on each side; 
 
 Shared: title `text-lg font-semibold` that states the finding, then at most one 12px line with the measure and key. Axis text 12 `muted`. No grid lines. Tooltip on hover, focus and tap: `bg-ink text-surface rounded-md text-xs`, value first.
 
-**Week.** Title, then revenue in `text-4xl font-semibold`, the only big number on the page. Set the taka sign in `text-2xl font-normal text-muted`: Plex has no such glyph and the fallback looks wrong at 40. Below, a 112 high chart, two lines on Sunday to Saturday positions: this week `stroke-ink` 2.5 solid, last week `stroke-muted` 1.5 dashed, each named at its right end (keep the names 16 apart). Y runs from the data's low to high rounded outwards to a round step, with both ends labelled on the left, because from zero the two lines are one flat stroke. Tooltip: both days, revenue, sessions, energy. No red for a fall.
+**Week.** Title, then revenue in `text-4xl font-semibold`, the only big number on the page. Set the taka sign in `text-2xl font-normal`: Plex has no such glyph and the fallback looks wrong at 40. Below, a 112 high chart, two lines on Sunday to Saturday positions: this week `stroke-ink` 2.5 solid, last week `stroke-muted` 1.5 dashed, each named at its right end (keep the names 16 apart). Y runs from the data's low to high rounded outwards to a round step, with both ends labelled on the left, because from zero the two lines are one flat stroke. Tooltip: both days, revenue, sessions, energy. No red for a fall.
 
 **When.** 7 rows by 12 columns, `gap-0.5`, cells 20 high, `rounded-sm`. Weekdays left, 00:00, 06:00, 12:00, 18:00 below. Six equal steps from 0 to the largest cell rounded up to the next 5%; the ramp beside the measure shows both ends. Cells are buttons in one roving tab stop, arrow keys move. Pressing a cell sets the hours for Demand mode and switches the map to it; pressing it again clears. Selected: 2px `ink` outline, offset 1. A weekday missing from the range (`days: 0`) is an empty cell with a `line` border. Touch: cells 44 high.
 
-**Where.** All areas from `areaCapacity`, least used first; with one area selected, its stations. One 20 high row each, a link: name left, a 10 dot in `demand-4` on a hairline, share of charger time unused right, bold. Dots, not bars, because the shares are close: the scale runs between two round values from the data (80% to 90% by default), both printed. Unused hours a day are in the hover title. Every station counts; with a filter on, a line under the chart names one that has stopped selling.
+**Where.** All areas from `areaCapacity`, least used first; with one area selected, its stations. One 20 high row each, a link: name left, a 10 dot in `demand-4` on a hairline, share of charger time unused, bold, and unused charger hours a day, muted (left out from 1024 to 1279, where the panel is narrow). Dots, not bars, because the shares are close: the scale runs between two round values from the data (80% to 90% by default), both printed. Every station counts; with a filter on, a line under the chart names one that has stopped selling.
 
 ## 7. Header
 
@@ -134,7 +134,7 @@ The date range does not touch health or the week. That is said by the words "now
 - **Charger row**, 48 to 56 high so six fit: a 24 ring showing only that segment, "C1", type, state in words, last session at the right. Hovering a row or a segment marks the other.
 - **Trend.** Daily sessions, `ink` 2 line, zero based. A light tint fills the area under it. Below the axis, one lane per charger: a red or amber marker where a fault was reported, with a band until it was fixed. Low and medium faults use `healthy`. Tooltip names the fault.
 - **Timeline.** Open faults first, worst first; then fixed ones, newest first. One entry per fault: name and charger, then up to three dated steps: Reported, Assigned to Nusrat, Fixed. A missing step says so: "Not assigned", "Still open".
-- **Table.** Start, Charger, Minutes, Energy, Revenue, Payment. Sortable headers are buttons with `aria-sort`. Odd records keep their row, with a `bg-ground` tag naming the issue. Numbers right aligned.
+- **Table.** Start, Charger, Minutes, Energy, Revenue, Payment. Sortable headers are buttons with `aria-sort`. Odd records keep their row, with a `bg-demand-0` tag naming the issue. Numbers right aligned.
 
 **768.** One column: title, ring centred at 224, charger rows (56), trend, timeline (full height), table. Hide Payment. Previous and Next become 44 icon buttons with names in `aria-label`.
 
@@ -160,11 +160,11 @@ Sentence case, no em dashes, names as in the data. A charger with no sessions ha
 | Header | GridPulse / All areas / As of {20 Dec, 00:00} / Clear filters |
 | Map | Health / Demand / Open station / Close / Zoom in / Zoom out |
 | Demand legend | sessions / in use / All hours / Clear |
-| List | Needs attention / by sales at risk a day |
-| Charts | This week / Last week / Time in use / Time unused |
+| List | Needs attention / by urgency, then sales at risk |
+| Charts | This week / Last week / Time in use / Time unused / Hours a day |
 | Station | Back to overview / Previous / Next / Chargers / About 9 sessions a day, or No sessions since 16 Dec / Faults and repairs / Recent sessions / Show more |
 | Status words | Critical / Warning / Healthy |
-| Charger states | Stopped selling / Critical fault, unassigned, still selling / Critical fault, assigned / Fault, less urgent / Working |
+| Charger states | Stopped selling / Critical fault, unassigned, still selling / Critical fault, assigned / Fault, less urgent / Working, minor fault / Working |
 | Loading | Loading station data |
 | Error | **The station data did not load.** {reason} / Try again |
 | Tiles failed | The street map did not load. Stations are still in their places. |
@@ -175,8 +175,8 @@ Sentence case, no em dashes, names as in the data. A charger with no sessions ha
 
 | Where | Zero | One | Many |
 |---|---|---|---|
-| Headline | No station needs a technician today. | One station needs a technician today. | Five stations need a technician today. |
-| Headline, area | No station in {area} needs a technician today. | One station in {area} needs a technician today. | Two stations in {area} need a technician today. |
+| Headline | No station needs a technician today. | One of 40 stations needs a technician today. | Five of 40 stations need a technician today. |
+| Headline, area | No station in {area} needs a technician today. | One of 5 stations in {area} needs a technician today. | Two of 5 stations in {area} need a technician today. |
 | Second part | {13} can wait until later this week. Or: Every station is healthy. | Go to {name}. | Start with {name}. |
 | List body | Nothing urgent. | one row | rows |
 | Expander | hidden | 1 less urgent | 13 less urgent |
@@ -185,11 +185,11 @@ Sentence case, no em dashes, names as in the data. A charger with no sessions ha
 - `shortReason`: "All 3 chargers stopped selling", "2 of 4 chargers stopped selling", "Connector fault, unassigned", "2 critical faults, unassigned", "Overheating, Rakib assigned".
 - Week title: "Revenue up 3.4% on last week", "Revenue down 2.1% on last week", "Revenue level with last week" (under 0.5% either way), "No revenue last week" (nothing to compare).
 - When title: "Busiest from 18:00 to 20:00", or "Busiest on Friday, 18:00 to 20:00" when one day leads. Empty: "No sessions from {6 Dec} to {8 Dec}."
-- Where title: "{Mirpur} used least, {Bashundhara} most".
+- Where title: "{Mirpur} most unused, {Bashundhara} least".
 - Charts change with the range: append ", {13 Dec} to {19 Dec}" to the 12px line when it is not the default.
 - Station link in the headline: the UI finds `ranked[0].station.name` inside `detail` and links it.
 
-**First-screen word count, default view.** Words with letters, station and area names included, map labels and axis ticks not: header 13, headline 10, map 2, list 37, Week 9, When 7, Where 13 = **91**, against a target of about 90. It depends on two short forms: "unassigned" and not "nobody assigned" in `shortReason`, and a headline that ends at the station name, since the reason is in the first row beside it.
+**First-screen word count, default view.** Words with letters, station and area names included, map labels and axis ticks not: header 13, headline 11, map 2, list 51, Week 12, When 7, Where 17 = **113**, over the target of about 90 (DECISIONS 24). It depends on two short forms: "unassigned" and not "nobody assigned" in `shortReason`, and a headline that ends at the station name, since the reason is in the first row beside it.
 
 ## 11. Motion
 
@@ -201,7 +201,7 @@ The page sets `intro` on its root once per visit (session storage). Without it n
 | Rings | `rise`, on an inner span: the map moves the outer one | 150 + 15 per ring, most urgent first | 400 |
 | Halo | `halo` | 400 | 2 x 1100, then still |
 | List rows | `rise-text` | 500 + 60 per row | 400 |
-| Chart marks | `draw`, on the group of lines, cells or bars, not on text | 800, 900, 1000 | 500 |
+| Chart marks | `draw`, on the group of lines, cells or dots, not on text | 800, 900, 1000 | 500 |
 | *Any time after* | | | |
 | Hover partner | `partner` with `data-dimmed`; `scale-*` on the partner | 0 | 200 |
 | Select a station | `map.easeTo`, 600; card `card-rise` | 320 | 280 |

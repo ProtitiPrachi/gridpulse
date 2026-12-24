@@ -3,9 +3,6 @@ import { DAY, HOUR } from "./time";
 import type { Dataset, Interval, Station } from "./types";
 import { chargersOf, sessionsIn, utilization } from "./usage";
 
-export { heatmap, peak, stationDemand, type Demand, type HeatCell, type Slot } from "./demand";
-export { faultsIn, sessionsIn, utilization } from "./usage";
-
 export interface Totals {
   revenue: number;
   sessions: number;

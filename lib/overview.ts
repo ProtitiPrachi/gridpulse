@@ -1,5 +1,7 @@
-import { formatBlock, formatDay, formatPercent, formatRange, formatWeekday } from "./format";
-import type { AreaCapacity, DayPoint, Slot } from "./metrics";
+import { formatBlock, formatPercent, formatRange, formatWeekday } from "./format";
+import type { Slot } from "./demand";
+import type { AreaCapacity, DayPoint } from "./metrics";
+import { duringRange } from "./station";
 import { DAY } from "./time";
 import type { Interval } from "./types";
 
@@ -88,9 +90,7 @@ export function capacityRows(areas: AreaCapacity[], range: Interval, area: strin
 
 /** Names the filters that left a chart empty: "No sessions in Uttara from 6 Dec to 8 Dec." */
 export function emptyMessage(area: string | null, range: Interval): string {
-  const oneDay = range.end - range.start <= DAY;
-  const when = oneDay ? `on ${formatDay(range.start)}` : `from ${formatRange(range)}`;
-  return `No sessions ${area ? `in ${area} ` : ""}${when}.`;
+  return `No sessions ${area ? `in ${area} ` : ""}${duringRange(range)}.`;
 }
 
 /** Added to a chart's caption when it does not cover the whole export: ", 13 Dec to 19 Dec". */
@@ -99,4 +99,4 @@ export const rangeNote = (range: Interval, all: Interval): string =>
 
 /** Names both ends, so the chart says where demand is highest as well as where capacity is unused. */
 export const whereTitle = (rows: CapacityRow[]): string =>
-  rows.length === 1 ? `${rows[0].name}, share unused` : `${rows[0].name} used least, ${rows[rows.length - 1].name} most`;
+  rows.length === 1 ? `${rows[0].name}, share unused` : `${rows[0].name} most unused, ${rows[rows.length - 1].name} least`;

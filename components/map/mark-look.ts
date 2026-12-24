@@ -32,6 +32,9 @@ export function demandScale(demand: Map<string, Demand>): DemandScale {
 export const circleRadius = (sessions: number, scale: DemandScale): number =>
   Math.max(SMALLEST_CIRCLE, LARGEST_CIRCLE * Math.sqrt(sessions / scale.sessions));
 
+/** Lets the heatmap bring the map back into view. */
+export const MAP_ID = "map";
+
 /** Lets the card give focus back to the ring it came from. */
 export const markId = (stationId: string): string => `map-${stationId}`;
 

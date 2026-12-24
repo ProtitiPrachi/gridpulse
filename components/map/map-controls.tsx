@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import { ChargerRing } from "@/components/ui/charger-ring";
 import { menuClass } from "@/components/ui/control-styles";
 import type { Slot } from "@/lib/demand";
-import { formatBlock, formatPercent, formatWeekday, plural } from "@/lib/format";
-import { LEVEL_CLASS } from "@/components/ui/level-class";
+import { formatBlock, formatWeekday, plural } from "@/lib/format";
+import { DemandRamp } from "@/components/ui/demand-ramp";
 import type { ChargerState } from "@/lib/status";
 
 type View = "health" | "demand";
@@ -34,7 +34,7 @@ const RINGS: { states: ChargerState[]; meaning: string }[] = [
   { states: ["down", "down", "down"], meaning: "Whole station stopped selling" },
   { states: ["critical", "ok", "ok"], meaning: "Critical fault, nobody assigned" },
   { states: ["warning", "ok", "ok"], meaning: "Fault that is assigned or less serious" },
-  { states: ["ok", "ok", "ok"], meaning: "Working" },
+  { states: ["ok", "ok", "ok"], meaning: "Working, or a minor fault" },
 ];
 
 /** What the rings mean. Behind a button, because the list beside the map already says it in words. */
@@ -78,11 +78,7 @@ export function DemandLegend({ most, top, slot, onClear }: DemandLegendProps) {
         Largest: {plural(most, "session")}
       </Row>
       <Row>
-        0%
-        <span className="flex overflow-hidden rounded-sm">
-          {LEVEL_CLASS.map((fill) => <span key={fill} className={`h-2 w-3 ${fill}`} />)}
-        </span>
-        {formatPercent(top)} in use
+        <DemandRamp top={top} /> in use
       </Row>
       <Row>
         <span className="font-medium text-ink">{slot ? slotName(slot) : "All hours"}</span>

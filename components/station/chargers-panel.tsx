@@ -18,9 +18,12 @@ const STATE_CLASS: Record<ChargerState, string> = {
   ok: "text-ink",
 };
 
-/** Amber covers two cases: a critical fault somebody already has, and a lesser one. */
-const wordsFor = ({ state, openFaults }: ChargerHealth): string =>
-  state === "warning" && openFaults.some((f) => f.severity === "critical") ? "Critical fault, assigned" : STATE_WORDS[state];
+/** Two states cover two cases each: amber may be a critical fault somebody already has, and grey a minor open one. */
+function wordsFor({ state, openFaults }: ChargerHealth): string {
+  if (state === "warning" && openFaults.some((f) => f.severity === "critical")) return "Critical fault, assigned";
+  if (state === "ok" && openFaults.length > 0) return "Working, minor fault";
+  return STATE_WORDS[state];
+}
 
 /** The station's ring, large, beside one row per charger. Pointing at a segment or a row marks both. */
 export function ChargersPanel({ health }: { health: StationHealth }) {
@@ -49,7 +52,7 @@ export function ChargersPanel({ health }: { health: StationHealth }) {
           {health.chargers.map((item, index) => (
             <li key={item.charger.id}
               onPointerEnter={() => setMarked(index)} onPointerLeave={() => setMarked(null)}
-              className={`grid min-h-12 grid-cols-[24px_2rem_6rem_1fr_auto] items-center gap-x-4 max-lg:min-h-14 ${marked === index ? "bg-ground" : ""}`}>
+              className={`grid min-h-12 grid-cols-[24px_2rem_6rem_1fr_auto] items-center gap-x-4 lg:grid-cols-[24px_2rem_1fr_2fr_1fr] max-lg:min-h-14 ${marked === index ? "bg-ground" : ""}`}>
               <ChargerRing states={states} size={24} cross={false} highlighted={index} />
               <span className="font-semibold">{item.charger.label}</span>
               <span className="text-muted">{item.charger.type}</span>

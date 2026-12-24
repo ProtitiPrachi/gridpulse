@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MAP_ID } from "@/components/map/mark-look";
 import { StationMap } from "@/components/map/station-map";
 import { WeekChart } from "@/components/charts/week-chart";
 import { WhenChart } from "@/components/charts/when-chart";
@@ -21,7 +22,8 @@ export function Overview() {
       <div className={`mx-auto max-w-[1440px] px-6 pb-3 ${intro ? "intro" : ""}`}>
         <Headline />
         <div className="grid overflow-hidden rounded-panel border border-line bg-surface shadow-panel lg:h-[464px] lg:grid-cols-[minmax(0,1fr)_376px] xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div className="relative h-[440px] lg:h-full">
+          <a href="#attention" className="skip-link">Skip the map</a>
+          <div id={MAP_ID} className="relative h-[440px] scroll-mt-20 lg:h-full">
             <StationMap />
           </div>
           <AttentionList />

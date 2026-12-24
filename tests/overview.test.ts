@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { areaCapacity, heatmap, thisWeek } from "@/lib/metrics";
+import { heatmap } from "@/lib/demand";
+import { areaCapacity, thisWeek } from "@/lib/metrics";
 import {
   axisBounds, capacityRows, demandLevel, emptyMessage, scaleTop, spreadLabels, weekTitle, whenTitle, whereTitle,
 } from "@/lib/overview";
@@ -55,7 +56,7 @@ describe("where", () => {
 
   it("names the least and the most used area", () => {
     const rows = capacityRows(areaCapacity(ds.stations, ds.window), ds.window, null);
-    expect(whereTitle(rows)).toBe("Mirpur used least, Bashundhara most");
+    expect(whereTitle(rows)).toBe("Mirpur most unused, Bashundhara least");
     expect(whereTitle(rows.slice(0, 1))).toBe("Mirpur, share unused");
   });
 

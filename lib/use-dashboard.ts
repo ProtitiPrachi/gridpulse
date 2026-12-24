@@ -50,7 +50,7 @@ export function useDashboard() {
       setQuery({ from: range && toDay(range.start), to: range && toDay(range.end - DAY) }, UNDOABLE),
     [setQuery],
   );
-  const setView = useCallback((view: "health" | "demand") => setQuery({ view }), [setQuery]);
+  const setView = useCallback((view: "health" | "demand") => setQuery({ view }, UNDOABLE), [setQuery]);
   const selectStation = useCallback((station: string | null) => setQuery({ station }), [setQuery]);
   // Closes the open station too, so the map moves back out to show the hours everywhere.
   const selectSlot = useCallback(

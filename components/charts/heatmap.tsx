@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import type { HeatCell, Slot } from "@/lib/metrics";
+import type { HeatCell, Slot } from "@/lib/demand";
 import { BLOCKS_PER_DAY } from "@/lib/definitions";
 import { formatWeekday } from "@/lib/format";
 import { demandLevel } from "@/lib/overview";
+import { MAP_ID } from "@/components/map/mark-look";
 import { useDashboard } from "@/lib/use-dashboard";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { CellTooltip, describeCell } from "./cell-tooltip";
 import { LEVEL_CLASS } from "@/components/ui/level-class";
 
@@ -31,6 +33,7 @@ interface HeatmapProps {
  */
 export function Heatmap({ cells, top, start }: HeatmapProps) {
   const { slot, selectSlot, setView } = useDashboard();
+  const still = useReducedMotion();
   const grid = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState((start.weekday ?? 0) * BLOCKS_PER_DAY + start.block);
   const [hinted, setHinted] = useState<number | null>(null);
@@ -43,6 +46,8 @@ export function Heatmap({ cells, top, start }: HeatmapProps) {
     if (isSelected(cell)) return selectSlot(null);
     selectSlot({ weekday: cell.weekday, block: cell.block });
     setView("demand");
+    // On a tablet the map is above the fold by now. On a desktop it is in view and nothing moves.
+    document.getElementById(MAP_ID)?.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
   };
 
   const onKeyDown = (event: KeyboardEvent) => {

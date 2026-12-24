@@ -2,7 +2,7 @@
 
 ## How the layout answers the three questions
 
-**Is the network healthy, and who needs help first?** The page opens with a sentence, not a set of totals: "Five stations need a technician today. Start with Dhanmondi Plaza 18." The map shows where, and the list beside it says why. Each station is a ring with one segment per charger, so a charger with a serious problem stands out; a cross means the whole station has stopped selling. The list ranks by the sales at risk each day.
+**Is the network healthy, and who needs help first?** The page opens with a sentence, not a set of totals: "Five of 40 stations need a technician today. Start with Dhanmondi Plaza 18." The map shows where, and the list beside it says why. Each station is a ring with one segment per charger, so a charger with a serious problem stands out; a cross means the whole station has stopped selling. The list ranks by urgency, then by sales at risk each day.
 
 **How is this week against last week?** Revenue is the only large number (৳4.88M, up 3.4%). Two lines show that Thursday and Friday made most of the difference. The axis starts at ৳600k, not zero, and both ends are labelled.
 

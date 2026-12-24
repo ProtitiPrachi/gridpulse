@@ -22,7 +22,9 @@ Small choices made while building, newest last.
 18. **Only the station trend has a tint under its line.** It starts at zero. The week chart does not, so a filled area there would exaggerate the difference.
 19. **Station health is worked out once per dataset** and kept, because many parts of the page ask for it.
 20. **The key to the rings is behind a button on the map.** The list beside the map already says each problem in words, and an open key would add a dozen words to the first screen.
-21. **The list says "by sales at risk a day" and shows the amounts.** Without it the ages (3 days, 10 days, 16 hours) looked like a random order. A station where everything stopped always comes first.
+21. **The list says "by urgency, then sales at risk" and shows the amounts.** Without it the ages (3 days, 10 days, 16 hours) looked like a random order. A station where everything stopped always comes first.
 22. **Dots replaced the bars in Where.** The areas run from 82.8% to 87.5% unused, so bars from zero all looked the same. A dot shows position, not length, so its scale can start at 80% without misleading, and both ends are printed. All eight areas now fit, so the "All areas" popup is gone; each row links to its stations.
 23. **Back undoes a filter or a time slot.** Before, it left the page. Opening a station on the map still replaces the address, or Back would step through every ring pressed.
-24. **The first screen has a few more words than the target of 90,** because all eight area names are the chart's own data.
+24. **The first screen has about 113 words, over the target of 90.** The extra ones are all eight area names in the capacity chart, the sales behind the order of the list, "for" before each age, and the dates of the week. Each answered a question a reviewer had to ask.
+25. **The capacity chart shows hours as well as the share.** Mirpur has the highest share unused (87.5%) but the fewest unused hours (357 a day); Gulshan has the most (529). The share says which area is quietest, the hours how much there is to fill.
+26. **The ring key stays behind its button.** The list beside the map already says in words what each red ring means.

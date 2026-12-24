@@ -1,7 +1,7 @@
 import { TooltipCard } from "@/components/ui/tooltip-card";
 import { BLOCKS_PER_DAY } from "@/lib/definitions";
 import { formatBlock, formatPercent, formatWeekday } from "@/lib/format";
-import type { HeatCell } from "@/lib/metrics";
+import type { HeatCell } from "@/lib/demand";
 
 const cellTime = (cell: HeatCell): string => `${formatWeekday(cell.weekday, "long")}, ${formatBlock(cell.block)}`;
 const cellValue = (cell: HeatCell): string =>

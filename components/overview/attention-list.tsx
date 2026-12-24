@@ -11,7 +11,7 @@ const REVEAL = 210;
 
 /** Stations that need someone today, most urgent first. The others stay behind one button. */
 export function AttentionList() {
-  const { ranked } = useDashboard();
+  const { ranked, href } = useDashboard();
   const [open, setOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -21,17 +21,17 @@ export function AttentionList() {
   const waiting = ranked.filter((h) => h.status === "warning");
 
   return (
-    <section aria-labelledby="attention-title"
+    <section id="attention" tabIndex={-1} aria-labelledby="attention-title"
       className="flex min-h-0 flex-col border-line px-6 pb-3 pt-5 max-lg:border-t lg:border-l">
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="attention-title" className="text-lg font-semibold">Needs attention</h2>
-        {urgent.length > 1 && <p className="text-xs text-muted">by sales at risk a day</p>}
+        {urgent.length > 1 && <p className="text-xs text-muted">by urgency, then sales at risk</p>}
       </div>
       {/* Runs to the panel's edges, so a hovered row can be wider than its text. */}
       <div ref={scroller} className="-mx-6 min-h-0 flex-1 px-6 lg:overflow-y-auto">
         {urgent.length > 0 ? (
           <ul className="divide-y divide-line">
-            {urgent.map((health, index) => <AttentionRow key={health.station.id} health={health} index={index} />)}
+            {urgent.map((health, index) => <AttentionRow key={health.station.id} health={health} index={index} to={href(`/stations/${health.station.id}`)} />)}
           </ul>
         ) : (
           <p className="flex h-[70px] items-center gap-4">
@@ -50,7 +50,7 @@ export function AttentionList() {
               <ChevronDown size={16} aria-hidden="true" className={`ml-auto ${open ? "rotate-180" : ""}`} />
             </button>
             <ul id="waiting-list" hidden={!open} className="divide-y divide-line">
-              {waiting.map((health) => <AttentionRow key={health.station.id} health={health} compact />)}
+              {waiting.map((health) => <AttentionRow key={health.station.id} health={health} compact to={href(`/stations/${health.station.id}`)} />)}
             </ul>
           </div>
         )}
